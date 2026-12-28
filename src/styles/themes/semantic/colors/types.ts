@@ -1,7 +1,6 @@
-import type {
-  OpaqueColorValue,
-  PressableAndroidRippleConfig,
-} from "react-native";
+import type { OpaqueColorValue } from "react-native";
+// biome-ignore lint/correctness/useReactNativePlatformComponents: type-only import, used to model the Android ripple color in a cross-platform theme type
+import type { PressableAndroidRippleConfig } from "react-native";
 
 type AppColorValue = OpaqueColorValue | string;
 

@@ -1,6 +1,5 @@
-import { useObserve } from "expo-observe";
 import { SymbolView } from "expo-symbols";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -44,7 +43,6 @@ export function PrivacyPolicyScreen() {
   const edgeInsets = useSafeAreaInsets();
   const { styles, theme } = useStyles((input) => getStyles(input, edgeInsets));
   const { language } = useLanguage();
-  const { markInteractive } = useObserve();
   const { t } = useTranslation("privacy-policy", { keyPrefix: "screen" });
 
   const sections = useMemo(() => {
@@ -65,10 +63,6 @@ export function PrivacyPolicyScreen() {
         break;
     }
   }, []);
-
-  useEffect(() => {
-    markInteractive();
-  }, [markInteractive]);
 
   return (
     <>

@@ -1,5 +1,3 @@
-import { useObserve } from "expo-observe";
-import { useEffect } from "react";
 import { FormProvider } from "react-hook-form";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,7 +18,6 @@ type Props = {
 };
 
 export function EditProviderScreen({ credentialId }: Props) {
-  const { markInteractive } = useObserve();
   const safeInsets = useSafeAreaInsets();
   const { styles } = useStyles((input) => getStyles(input, safeInsets));
   const form = useEditCredentialProviderForm();
@@ -28,10 +25,6 @@ export function EditProviderScreen({ credentialId }: Props) {
   const metadata = useVaultStore((s) => s.getCredentialMeta)({
     id: credentialId,
   });
-
-  useEffect(() => {
-    markInteractive();
-  }, [markInteractive]);
 
   if (!metadata) {
     // TODO: o que fazer?

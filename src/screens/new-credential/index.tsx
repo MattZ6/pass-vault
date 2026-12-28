@@ -1,5 +1,3 @@
-import { useObserve } from "expo-observe";
-import { useEffect } from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 import { useStyles } from "@/hooks/use-styles";
@@ -11,11 +9,6 @@ import { getStyles } from "./styles";
 
 export function NewCredentialScreen() {
   const { styles, theme } = useStyles(getStyles);
-  const { markInteractive } = useObserve();
-
-  useEffect(() => {
-    markInteractive();
-  }, [markInteractive]);
 
   return (
     <>

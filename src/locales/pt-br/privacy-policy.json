@@ -15,7 +15,7 @@
         ],
         "hint": {
           "label": "Em termos simples",
-          "content": "O Pass Vault utiliza métricas anônimas de desempenho para ajudar a identificar telas lentas, problemas de inicialização e questões de confiabilidade. Suas credenciais e o conteúdo do seu cofre nunca são incluídos nesses relatórios."
+          "content": "O Pass Vault não coleta, transmite ou compartilha nenhum dado sobre você ou o seu cofre."
         }
       },
       {
@@ -37,17 +37,6 @@
         ]
       },
       {
-        "title": "Diagnósticos e métricas de desempenho",
-        "paragraphs": [
-          "O Pass Vault pode coletar informações anônimas de diagnóstico e desempenho para ajudar a melhorar a confiabilidade, estabilidade e desempenho geral do aplicativo.",
-          "Essas informações nunca incluem senhas, nomes de usuário, sites, anotações ou qualquer conteúdo armazenado no cofre."
-        ],
-        "hint": {
-          "label": "Em termos simples",
-          "content": "Podemos receber informações anônimas sobre o desempenho do aplicativo, mas nunca recebemos o conteúdo do seu cofre."
-        }
-      },
-      {
         "title": "Segurança",
         "paragraphs": [
           "O Pass Vault utiliza criptografia local e recursos de segurança da plataforma para ajudar a proteger informações sensíveis armazenadas no seu dispositivo.",
@@ -64,15 +53,6 @@
           "label": "Em termos simples",
           "content": "Não existe uma conta para excluir e nenhum dado do cofre é armazenado em nossos servidores. Remover os dados do aplicativo remove os dados do Pass Vault."
         }
-      },
-      {
-        "title": "Serviços de terceiros",
-        "paragraphs": [
-          "Atualmente, o Pass Vault utiliza serviços fornecidos pela Expo para diagnósticos anônimos e monitoramento de desempenho, incluindo Expo Observe e Expo Analytics.",
-          "Esses serviços podem receber informações técnicas relacionadas ao desempenho e à estabilidade do aplicativo.",
-          "O conteúdo do cofre, senhas, nomes de usuário, sites e anotações nunca são transmitidos para esses serviços.",
-          "Você pode saber mais sobre como esses serviços tratam dados em suas respectivas documentações de privacidade."
-        ]
       },
       {
         "title": "Contato",

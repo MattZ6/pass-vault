@@ -12,11 +12,33 @@
       }
     }
   },
+  "search": {
+    "placeholder": "Buscar"
+  },
+  "filters": {
+    "all": {
+      "label": "Todas"
+    },
+    "favorites": {
+      "label": "Favoritos"
+    },
+    "mock_categories": {
+      "work": "Trabajo",
+      "personal": "Personal"
+    },
+    "add": {
+      "label": "Añadir categoría"
+    }
+  },
   "list": {
     "empty": {
       "title": "Tu caja fuerte está vacía",
       "description": "Añade tu primera contraseña para empezar",
       "hint": "Toca para continuar"
+    },
+    "no_results": {
+      "title": "No se encontraron contraseñas",
+      "description": "Intenta buscar otro término o elegir otro filtro"
     }
   }
 }

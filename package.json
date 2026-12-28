@@ -64,5 +64,8 @@
     "@types/bun": "1.5.0",
     "@types/react": "19.3.4",
     "typescript": "6.0.3"
+  },
+  "patchedDependencies": {
+    "expo-quick-actions@6.0.2": "patches/expo-quick-actions@6.0.2.patch"
   }
 }

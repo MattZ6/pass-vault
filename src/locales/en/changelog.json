@@ -17,6 +17,11 @@
   },
   "changelog": {
     "meta": {
+      "v0.7.0": {
+        "title": "On iPhone, without tracking",
+        "excerpt": "Pass Vault now runs properly on iPhone, with a friendlier onboarding animation, easier-to-browse licenses, and every analytics and crash-reporting tool removed from the app.",
+        "date": "2026-12-28"
+      },
       "v0.6.0": {
         "title": "The vault's master password",
         "excerpt": "Added a master password to unlock Pass Vault, a new onboarding screen with the vault's lid, per-field credential editing, and new diagnostics screens.",

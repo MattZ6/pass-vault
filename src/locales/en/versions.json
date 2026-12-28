@@ -1,4 +1,33 @@
 {
+  "v0.7.0": {
+    "paragraphs": [
+      "This release finally brings Pass Vault to iPhone, after an app that, until now, only ran well on Android.",
+      "The onboarding animation feels more natural too: you now open the vault by dragging horizontally instead of rotating it. The open-source licenses screen is also easier to browse, with each license turned into a link.",
+      "This release also removes every analytics and crash-reporting tool from the app. Pass Vault was already 100% offline and tracking-free by design, and now there's nothing watching from the outside either, not even anonymous crash reports."
+    ],
+    "sections": [
+      {
+        "type": "highlights",
+        "title": "Highlights",
+        "highlights": [
+          "First version compatible with iPhone",
+          "New onboarding animation: open the vault with a horizontal drag",
+          "Open-source licenses screen is easier to browse",
+          "Fixed buttons that didn't work correctly on iPhone",
+          "Accessibility improvements for buttons, fields and error messages",
+          "Removed every analytics and crash-reporting tool"
+        ]
+      }
+    ],
+    "note": {
+      "title": "Dev note",
+      "content": [
+        "Until now, Pass Vault ran well on Android but had several things broken on iPhone. This release fixes that foundation.",
+        "It was also the chance to take any analytics or crash-reporting tool out of the app. Pass Vault was always meant to work fully offline, and that includes nothing sending data out, not even anonymously.",
+        "A lighter app, fewer dependencies, and one less thing to trust."
+      ]
+    }
+  },
   "v0.6.0": {
     "paragraphs": [
       "This release introduces Pass Vault's master password, a new layer of protection that now stands between you and the vault.",

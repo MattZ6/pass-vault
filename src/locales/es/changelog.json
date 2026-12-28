@@ -17,6 +17,11 @@
   },
   "changelog": {
     "meta": {
+      "v0.7.0": {
+        "title": "En el iPhone, sin rastreo",
+        "excerpt": "Pass Vault ahora funciona correctamente en iPhone, con una animación de bienvenida más amigable, licencias más fáciles de navegar y la eliminación de todas las herramientas de análisis y reportes de fallos de la app.",
+        "date": "2026-12-28"
+      },
       "v0.6.0": {
         "title": "La contraseña maestra de la bóveda",
         "excerpt": "Se añadió una contraseña maestra para desbloquear Pass Vault, una nueva pantalla de bienvenida con la tapa de la bóveda, edición individual de los campos de la credencial y nuevas pantallas de diagnóstico.",

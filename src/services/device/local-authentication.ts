@@ -13,10 +13,7 @@ const AUTH_TYPES_MAP: Record<
 };
 
 export type EnrollmentLevel =
-  | "none"
-  | "secret"
-  | "biometric_weak"
-  | "biometric_strong";
+  "none" | "secret" | "biometric_weak" | "biometric_strong";
 
 const ENROLLMENT_LEVELS_MAP: Record<
   ExpoLocaAuthentication.SecurityLevel,

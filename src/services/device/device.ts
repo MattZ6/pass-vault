@@ -3,7 +3,9 @@ import { Platform } from "react-native";
 
 type AppDeviceType = "phone" | "tablet" | "desktop" | "tv";
 
-function mapDeviceType(deviceType: ExpoDevice.DeviceType | null): AppDeviceType | null {
+function mapDeviceType(
+  deviceType: ExpoDevice.DeviceType | null,
+): AppDeviceType | null {
   switch (deviceType) {
     case ExpoDevice.DeviceType.UNKNOWN:
       return null;
@@ -21,7 +23,7 @@ function mapDeviceType(deviceType: ExpoDevice.DeviceType | null): AppDeviceType 
       return "tv";
 
     default:
-      return null
+      return null;
   }
 }
 

@@ -4,11 +4,7 @@ import { type VaultKey, VaultKeyService } from "@/services/vault/key";
 import { MasterPasswordService } from "@/services/vault/master-password";
 
 export type AppLockPhase =
-  | "checking"
-  | "onboarding"
-  | "setup"
-  | "locked"
-  | "unlocked";
+  "checking" | "onboarding" | "setup" | "locked" | "unlocked";
 
 export function useAppLock() {
   const [phase, setPhase] = useState<AppLockPhase>("checking");

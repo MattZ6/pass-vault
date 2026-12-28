@@ -47,9 +47,11 @@ export function AnimatedHint({ delay, children, translationX }: Props) {
     const panOffset =
       distance >= 0
         ? (distance / (distance + HINT_FORWARD_SOFTNESS)) *
-        HINT_MOVING_AREA_FORWARD
-        : -((-distance / (-distance + HINT_BACKWARD_SOFTNESS)) *
-          HINT_MOVING_AREA);
+          HINT_MOVING_AREA_FORWARD
+        : -(
+            (-distance / (-distance + HINT_BACKWARD_SOFTNESS)) *
+            HINT_MOVING_AREA
+          );
 
     return {
       opacity: interpolate(visibility.value, [0, 0.9], [0, 1]),

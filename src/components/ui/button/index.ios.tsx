@@ -26,17 +26,15 @@ export function Button({
     scale.value = withSpring(IOS_SCALE_CONFIG.RELEASED, ioSpringConfig);
   }, [scale, ioSpringConfig]);
 
-  const animatedStyle = useAnimatedStyle(
-    () => ({
-      opacity: interpolate(
-        scale.value,
-        [iosPressedScale, IOS_SCALE_CONFIG.RELEASED],
-        [0.75, 1],
-        "clamp",
-      ),
-      transform: [{ scale: scale.value }],
-    })
-  );
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(
+      scale.value,
+      [iosPressedScale, IOS_SCALE_CONFIG.RELEASED],
+      [0.75, 1],
+      "clamp",
+    ),
+    transform: [{ scale: scale.value }],
+  }));
 
   return (
     <Pressable

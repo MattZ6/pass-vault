@@ -26,15 +26,21 @@ export function OnboardingScreen({ onOnboardingComplete }: Props) {
   const { styles } = useStyles((input) => getStyles(input, safeInsets));
   const { t } = useTranslation("app-lock", { keyPrefix: "screen.onboarding" });
 
-  const { wheelRef, rotation, dragDistance, panGesture } = useVaultWheelGesture({
-    onUnlocked: onOnboardingComplete,
-    hintDelay,
-  });
+  const { wheelRef, rotation, dragDistance, panGesture } = useVaultWheelGesture(
+    {
+      onUnlocked: onOnboardingComplete,
+      hintDelay,
+    },
+  );
 
   return (
     <GestureDetector gesture={panGesture}>
       <View style={styles.container}>
-        <AnimatedLogo delay={initialDelay} wheelRef={wheelRef} rotation={rotation} />
+        <AnimatedLogo
+          delay={initialDelay}
+          wheelRef={wheelRef}
+          rotation={rotation}
+        />
 
         <View style={styles.content}>
           <AnimatedTitle

@@ -121,7 +121,7 @@ const variantConfig = {
   production: {
     name: appName,
     package: packageName,
-    primaryColor: "#eeeef0",
+    primaryColor: "#6e56cf",
     splash: {
       android: {
         light: {
@@ -187,6 +187,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 
   orientation: "default",
   userInterfaceStyle: "automatic",
+
+  primaryColor: variant.primaryColor,
 
   icon: variant.icon.ios.dark.imagePath,
 

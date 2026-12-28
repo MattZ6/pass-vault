@@ -1,4 +1,3 @@
-import { useObserve } from "expo-observe";
 import { useEffect } from "react";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,7 +19,6 @@ type Props = {
 };
 
 export function ChangelogVersionScreen({ version }: Props) {
-  const { markInteractive } = useObserve();
   const safeInsets = useSafeAreaInsets();
   const { styles } = useStyles((input) => getStyles(input, safeInsets));
 
@@ -29,10 +27,6 @@ export function ChangelogVersionScreen({ version }: Props) {
       ChangelogService.markCurrentVersionAsSeen();
     }
   }, [version]);
-
-  useEffect(() => {
-    markInteractive();
-  }, [markInteractive]);
 
   return (
     <>

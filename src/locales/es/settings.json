@@ -42,9 +42,6 @@
         "fields": {
           "policy": {
             "label": "Política de Privacidad"
-          },
-          "performance": {
-            "label": "Monitoreo de Rendimiento"
           }
         }
       },

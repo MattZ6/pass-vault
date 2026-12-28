@@ -1,6 +1,5 @@
 import "@/contexts/language/i18n";
 
-import { Observe, ObserveRoot, useObserve } from "expo-observe";
 import { Stack } from "expo-router";
 import * as ExpoSplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
@@ -13,28 +12,19 @@ import { useTheme } from "@/hooks/use-theme";
 
 import { AppLockGate } from "@/screens/app-lock";
 
-import { PerformanceMonitoringService } from "@/services/analytics/performance-monitoring";
 import { ChangelogService } from "@/services/changelog/changelog";
 
 ExpoSplashScreen.preventAutoHideAsync();
 ChangelogService.initialize();
 
-Observe.configure({
-  integrations: { "expo-router": true },
-  dispatchingEnabled: PerformanceMonitoringService.isEnabled(),
-  environment: process.env.EXPO_PUBLIC_APP_VARIANT,
-});
-
 function RootLayout() {
   const [fontsLoaded] = useFontFamily();
-  const { markInteractive } = useObserve();
 
   useEffect(() => {
     if (fontsLoaded) {
       ExpoSplashScreen.hideAsync();
-      markInteractive();
     }
-  }, [fontsLoaded, markInteractive]);
+  }, [fontsLoaded]);
 
   if (!fontsLoaded) {
     return null;
@@ -85,4 +75,4 @@ function RootStack() {
   );
 }
 
-export default ObserveRoot.wrap(RootLayout);
+export default RootLayout;

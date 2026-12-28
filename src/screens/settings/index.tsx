@@ -1,5 +1,3 @@
-import { useObserve } from "expo-observe";
-import { useEffect } from "react";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,13 +14,8 @@ import { StorageSection } from "./components/storage-section";
 import { getStyles } from "./styles";
 
 export function SettingsScreen() {
-  const { markInteractive } = useObserve();
   const safeInsets = useSafeAreaInsets();
   const { styles } = useStyles((input) => getStyles(input, safeInsets));
-
-  useEffect(() => {
-    markInteractive();
-  }, [markInteractive]);
 
   return (
     <>

@@ -58,7 +58,7 @@ export function HomeScreen() {
         style={{
           fontFamily: Platform.select({
             android: theme.fontFamily.semiBold,
-            ios: theme.fontFamily.semiBold,
+            ios: theme.fontFamily.bold,
           }),
           color: theme.colors.content.base.toString(),
         }}

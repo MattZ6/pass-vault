@@ -10,7 +10,6 @@ export function getStyles(theme: Theme, safeInsets: EdgeInsets) {
     scrollContainer: {
       paddingTop: theme.spacing[4],
       paddingBottom: theme.spacing[4] + safeInsets.bottom,
-      paddingHorizontal: theme.spacing[4],
     },
   });
 }

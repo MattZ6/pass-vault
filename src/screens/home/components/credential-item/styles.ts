@@ -6,33 +6,34 @@ export function getStyles(
   theme: Theme,
   resolvedThemeOption: ResolvedThemeOptions,
 ) {
-  const buttonBackgroundColorMap = {
-    light: theme.colors.surface.element,
-    dark: theme.colors.surface.elevated,
-  };
-
-  const iconContainerBackgroundColorMap = {
-    light: theme.colors.surface.elevated,
-    dark: theme.colors.surface.element,
+  const initialsColorMap = {
+    light: theme.colors.accent.default,
+    dark: theme.colors.accent.content,
   };
 
   return StyleSheet.create({
-    wrapper: {
-      borderRadius: theme.radii[8],
-      overflow: "hidden",
-      backgroundColor: buttonBackgroundColorMap[resolvedThemeOption],
-    },
+    wrapper: {},
     button: {
-      padding: theme.spacing[3],
+      padding: theme.spacing["3"],
     },
     iconContainer: {
       alignItems: "center",
       justifyContent: "center",
       flexShrink: 0,
-      width: theme.size[14],
-      height: theme.size[14],
-      borderRadius: theme.radii[6],
-      backgroundColor: iconContainerBackgroundColorMap[resolvedThemeOption],
+      width: theme.size["11"],
+      height: theme.size["11"],
+      borderRadius: theme.radii["5"],
+      backgroundColor: theme.colors.accent.element,
+    },
+    initials: {
+      textAlign: "center",
+      color: initialsColorMap[resolvedThemeOption],
+    },
+    title: {
+      lineHeight: undefined,
+    },
+    description: {
+      lineHeight: undefined,
     },
   });
 }

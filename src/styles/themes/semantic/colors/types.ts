@@ -1,8 +1,6 @@
-import type { OpaqueColorValue } from "react-native";
-// biome-ignore lint/correctness/useReactNativePlatformComponents: type-only import, used to model the Android ripple color in a cross-platform theme type
-import type { PressableAndroidRippleConfig } from "react-native";
+import type { NativeColorValue } from "react-native";
 
-type AppColorValue = OpaqueColorValue | string;
+type AppColorValue = NativeColorValue | string;
 
 type SurfaceColors = {
   base: AppColorValue;
@@ -22,6 +20,7 @@ type ContentColors = {
 export type ContentColorsOptions = keyof ContentColors;
 
 type Border = {
+  subtle: AppColorValue;
   default: AppColorValue;
   element: AppColorValue;
   active: AppColorValue;
@@ -29,6 +28,7 @@ type Border = {
 };
 
 type AccentColors = {
+  element: AppColorValue;
   default: AppColorValue;
   content: AppColorValue;
 };
@@ -40,5 +40,13 @@ export type Colors = {
   content: ContentColors;
   border: Border;
   accent: AccentColors;
-  androidRipple: PressableAndroidRippleConfig;
+  androidRipple: AndroidRipple;
+};
+
+type AndroidRipple = {
+  color?: NativeColorValue | string;
+  borderless?: boolean;
+  radius?: number;
+  foreground?: boolean;
+  alpha?: number;
 };

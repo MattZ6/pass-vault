@@ -31,16 +31,23 @@ export function CredentialItem({ credential }: Props) {
         <Button onPress={performTapFeedback}>
           <Section.Item.Root style={styles.button}>
             <Section.Item.Leading style={styles.iconContainer}>
-              <Text weight="medium" typography="title" color="muted">
+              <Text
+                weight="semiBold"
+                typography="title"
+                style={styles.initials}
+              >
                 {credential.provider[0].toUpperCase()}
               </Text>
             </Section.Item.Leading>
 
             <Section.Item.Content>
-              <Section.Item.Content.Title weight="medium">
+              <Section.Item.Content.Title
+                weight="semiBold"
+                style={styles.title}
+              >
                 {credential.provider}
               </Section.Item.Content.Title>
-              <Section.Item.Content.Description>
+              <Section.Item.Content.Description style={styles.description}>
                 {credential.username}
               </Section.Item.Content.Description>
             </Section.Item.Content>
@@ -49,32 +56,6 @@ export function CredentialItem({ credential }: Props) {
               <Section.Item.Trailing.Icon />
             </Section.Item.Trailing>
           </Section.Item.Root>
-
-          {/* <View style={styles.button}>
-            <View style={styles.iconContainer}>
-              <Text weight="medium" typography="title" color="element">
-                {credential.provider[0].toUpperCase()}
-              </Text>
-            </View>
-
-            <View style={styles.content}>
-              <Text weight="medium" numberOfLines={1}>
-                {credential.provider}
-              </Text>
-              <Text typography="bodySmall" color="muted" numberOfLines={1}>
-                {credential.username}
-              </Text>
-            </View>
-
-            <SymbolView
-              name={{ android: "chevron_right", ios: "chevron.right" }}
-              tintColor={theme.colors.content.muted}
-              size={Platform.select({
-                ios: 14,
-                default: 24,
-              })}
-            />
-          </View> */}
         </Button>
       </Link>
     </View>

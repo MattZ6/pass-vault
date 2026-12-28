@@ -17,6 +17,7 @@ export const colors: Colors = {
   },
 
   border: {
+    subtle: palette.gray["4"],
     default: palette.gray["6"],
     element: palette.gray["7"],
     active: palette.gray["8"],
@@ -24,8 +25,9 @@ export const colors: Colors = {
   },
 
   accent: {
+    element: palette.violet["3"],
     default: palette.violet["9"],
-    content: "#ffffff",
+    content: palette.violet["12"],
   },
 
   androidRipple: {

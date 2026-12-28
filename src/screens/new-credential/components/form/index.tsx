@@ -84,17 +84,17 @@ export function CreateCredentialForm() {
                 cursorColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionHandleColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionColor={
                   fieldState.invalid
                     ? `${theme.colors.content.error.toString()}1F`
-                    : `${theme.colors.content.base.toString()}1F`
+                    : `${theme.colors.accent.default.toString()}1F`
                 }
                 style={styles.field}
               />
@@ -126,17 +126,17 @@ export function CreateCredentialForm() {
                 cursorColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionHandleColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionColor={
                   fieldState.invalid
                     ? `${theme.colors.content.error.toString()}1F`
-                    : `${theme.colors.content.base.toString()}1F`
+                    : `${theme.colors.accent.default.toString()}1F`
                 }
                 style={styles.field}
               />
@@ -176,17 +176,17 @@ export function CreateCredentialForm() {
                 cursorColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionHandleColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionColor={
                   fieldState.invalid
                     ? `${theme.colors.content.error.toString()}1F`
-                    : `${theme.colors.content.base.toString()}1F`
+                    : `${theme.colors.accent.default.toString()}1F`
                 }
                 style={styles.field}
               />
@@ -216,17 +216,17 @@ export function CreateCredentialForm() {
                 cursorColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionHandleColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionColor={
                   fieldState.invalid
                     ? `${theme.colors.content.error.toString()}1F`
-                    : `${theme.colors.content.base.toString()}1F`
+                    : `${theme.colors.accent.default.toString()}1F`
                 }
                 style={styles.field}
               />
@@ -265,17 +265,17 @@ export function CreateCredentialForm() {
                 cursorColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionHandleColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionColor={
                   fieldState.invalid
                     ? `${theme.colors.content.error.toString()}1F`
-                    : `${theme.colors.content.base.toString()}1F`
+                    : `${theme.colors.accent.default.toString()}1F`
                 }
                 style={styles.textarea}
               />
@@ -290,7 +290,7 @@ export function CreateCredentialForm() {
             {isSubmitting ? (
               <ActivityIndicator
                 size="large"
-                color={theme.colors.surface.base}
+                color={theme.colors.accent.content}
               />
             ) : (
               <Text weight="medium" typography="body" style={styles.buttonText}>

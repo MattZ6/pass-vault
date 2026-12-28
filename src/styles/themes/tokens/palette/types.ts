@@ -13,6 +13,6 @@ export type PaletteScale = {
   12: string;
 };
 
-type ColorPalette = "gray" | "red";
+type ColorPalette = "gray" | "red" | "violet";
 
 export type Palette = Record<ColorPalette, PaletteScale>;

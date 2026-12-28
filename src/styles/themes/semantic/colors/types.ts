@@ -28,9 +28,17 @@ type Border = {
   error: AppColorValue;
 };
 
+type AccentColors = {
+  default: AppColorValue;
+  content: AppColorValue;
+};
+
+export type AccentColorsOptions = keyof AccentColors;
+
 export type Colors = {
   surface: SurfaceColors;
   content: ContentColors;
   border: Border;
+  accent: AccentColors;
   androidRipple: PressableAndroidRippleConfig;
 };

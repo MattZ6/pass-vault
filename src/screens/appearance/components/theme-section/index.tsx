@@ -69,7 +69,7 @@ export function ThemeSection() {
                 <Section.Item.Trailing>
                   {option === themeOption && (
                     <Section.Item.Trailing.Icon
-                      tintColor={theme.colors.content.base}
+                      tintColor={theme.colors.accent.default}
                       size={Platform.select({
                         ios: theme.size[4],
                         android: theme.size[6],

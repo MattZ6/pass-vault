@@ -17,6 +17,11 @@
   },
   "changelog": {
     "meta": {
+      "v0.7.0": {
+        "title": "No iPhone, sem rastreamento",
+        "excerpt": "O Pass Vault agora roda corretamente no iPhone, com uma nova animação de boas-vindas, licenças mais fáceis de navegar e a remoção de todas as ferramentas de análise e relatório de falhas do app.",
+        "date": "2026-12-28"
+      },
       "v0.6.0": {
         "title": "A senha mestra do cofre",
         "excerpt": "Adicionada uma senha mestra para desbloquear o Pass Vault, uma tela de boas-vindas com a tampa do cofre, edição individual dos campos da credencial e novas telas de diagnóstico.",

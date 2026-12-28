@@ -1,4 +1,33 @@
 {
+  "v0.7.0": {
+    "paragraphs": [
+      "Esta versión finalmente trae Pass Vault al iPhone, después de una app que hasta ahora solo funcionaba bien en Android.",
+      "La animación de bienvenida también se siente más natural: ahora abres la bóveda arrastrando en horizontal en lugar de girarla. La pantalla de licencias de código abierto también es más fácil de navegar, con cada licencia convertida en un enlace.",
+      "Esta versión también elimina todas las herramientas de análisis y reportes de fallos de la app. Pass Vault ya era 100% offline y sin rastreo por diseño, y ahora tampoco hay nada observando desde afuera, ni siquiera reportes anónimos de errores."
+    ],
+    "sections": [
+      {
+        "type": "highlights",
+        "title": "Aspectos destacados",
+        "highlights": [
+          "Primera versión compatible con iPhone",
+          "Nueva animación de bienvenida: abre la bóveda con un gesto horizontal",
+          "Pantalla de licencias de código abierto más fácil de navegar",
+          "Corregidos botones que no funcionaban correctamente en iPhone",
+          "Mejoras de accesibilidad en botones, campos y mensajes de error",
+          "Eliminadas todas las herramientas de análisis y reportes de fallos"
+        ]
+      }
+    ],
+    "note": {
+      "title": "Nota del desarrollador",
+      "content": [
+        "Hasta ahora, Pass Vault funcionaba bien en Android pero tenía varias cosas rotas en iPhone. Esta versión corrige esa base.",
+        "También fue la oportunidad de sacar de la app cualquier herramienta de análisis o reporte de fallos. Pass Vault siempre estuvo pensado para funcionar completamente offline, y eso incluye que nada envíe datos hacia afuera, ni siquiera de forma anónima.",
+        "Una app más liviana, menos dependencias, y una cosa menos en la que confiar."
+      ]
+    }
+  },
   "v0.6.0": {
     "paragraphs": [
       "Esta versión introduce la contraseña maestra de Pass Vault, una nueva capa de protección que ahora se interpone entre tú y la bóveda.",

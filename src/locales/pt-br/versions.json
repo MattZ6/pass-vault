@@ -1,4 +1,33 @@
 {
+  "v0.7.0": {
+    "paragraphs": [
+      "Esta versão finalmente traz o Pass Vault para o iPhone, depois de um app que até aqui só rodava bem no Android.",
+      "A animação de boas-vindas também ficou mais natural: agora você abre o cofre arrastando na horizontal, em vez de girar a tela. A tela de licenças de código aberto também ficou mais fácil de navegar, com cada licença virando um link.",
+      "Esta versão também remove todas as ferramentas de análise e relatório de falhas do app. O Pass Vault já era 100% offline e sem rastreamento por padrão, e agora não há mais nada observando de fora, nem mesmo relatórios anônimos de erro."
+    ],
+    "sections": [
+      {
+        "type": "highlights",
+        "title": "Destaques",
+        "highlights": [
+          "Primeira versão compatível com iPhone",
+          "Nova animação de boas-vindas: abra o cofre arrastando na horizontal",
+          "Tela de licenças de código aberto mais fácil de navegar",
+          "Corrigidos botões que não funcionavam corretamente no iPhone",
+          "Melhorias de acessibilidade em botões, campos e mensagens de erro",
+          "Removidas todas as ferramentas de análise e relatório de falhas"
+        ]
+      }
+    ],
+    "note": {
+      "title": "Nota do desenvolvedor",
+      "content": [
+        "Até aqui, o Pass Vault rodava bem no Android, mas tinha vários detalhes quebrados no iPhone. Esta versão corrige essa base.",
+        "Também foi a oportunidade de tirar do app qualquer ferramenta de análise ou relatório de falhas. O Pass Vault sempre foi pensado pra funcionar 100% offline, e isso inclui não ter nada enviando dados pra fora, nem de forma anônima.",
+        "Um app mais leve, com menos dependências, e uma coisa a menos em que confiar."
+      ]
+    }
+  },
   "v0.6.0": {
     "paragraphs": [
       "Esta versão introduz a senha mestra do Pass Vault, uma nova camada de proteção que passa a ficar entre você e o cofre.",

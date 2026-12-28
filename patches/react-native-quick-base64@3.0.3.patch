@@ -1,26 +1,20 @@
 diff --git a/android/generated/jni/QuickBase64Spec-generated.cpp b/android/generated/jni/QuickBase64Spec-generated.cpp
-index fe14ecaa807e4876f0bddfbb5bb625bbc74303b7..1934dbd287c3c9d7cc339a44559527de71be67b3 100644
+index fe14ecaa807e4876f0bddfbb5bb625bbc74303b7..9f22a047e3e3c3c9714d18a1c676f52a7fe7d4a8 100644
 --- a/android/generated/jni/QuickBase64Spec-generated.cpp
 +++ b/android/generated/jni/QuickBase64Spec-generated.cpp
-@@ -13,13 +13,21 @@
+@@ -13,13 +13,11 @@
  namespace facebook::react {
  
  static facebook::jsi::Value __hostFunction_NativeQuickBase64SpecJSI_base64FromArrayBuffer(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
-+#if REACT_NATIVE_MINOR_VERSION >= 89
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, StringKind, "base64FromArrayBuffer", "(Lcom/facebook/react/bridge/ReadableMap;Z)Ljava/lang/String;", args, count, cachedMethodId);
 +  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, StringKind, "base64FromArrayBuffer", "(Lcom/facebook/react/bridge/ReadableMap;Z)Ljava/lang/String;", args, count);
-+#else
-   static jmethodID cachedMethodId = nullptr;
-   return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, StringKind, "base64FromArrayBuffer", "(Lcom/facebook/react/bridge/ReadableMap;Z)Ljava/lang/String;", args, count, cachedMethodId);
-+#endif
  }
  
  static facebook::jsi::Value __hostFunction_NativeQuickBase64SpecJSI_base64ToArrayBuffer(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
-+#if REACT_NATIVE_MINOR_VERSION >= 89
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, ObjectKind, "base64ToArrayBuffer", "(Ljava/lang/String;Z)Lcom/facebook/react/bridge/WritableMap;", args, count, cachedMethodId);
 +  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, ObjectKind, "base64ToArrayBuffer", "(Ljava/lang/String;Z)Lcom/facebook/react/bridge/WritableMap;", args, count);
-+#else
-   static jmethodID cachedMethodId = nullptr;
-   return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, ObjectKind, "base64ToArrayBuffer", "(Ljava/lang/String;Z)Lcom/facebook/react/bridge/WritableMap;", args, count, cachedMethodId);
-+#endif
  }
  
  NativeQuickBase64SpecJSI::NativeQuickBase64SpecJSI(const JavaTurboModule::InitParams &params)

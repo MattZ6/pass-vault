@@ -23,6 +23,11 @@ export const colors: Colors = {
     error: palette.red["7"],
   },
 
+  accent: {
+    default: palette.violet["9"],
+    content: "#ffffff",
+  },
+
   androidRipple: {
     foreground: true,
     color: `${palette.gray["12"]}1A`,

@@ -17,6 +17,7 @@ export function getStyles(theme: Theme) {
     },
     text: {
       alignItems: "center",
+      color: theme.colors.accent.default,
     },
     textDisabled: {
       alignItems: "center",

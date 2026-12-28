@@ -73,17 +73,17 @@ export function EditCredentialPasswordForm({ credentialId }: Props) {
                   cursorColor={
                     fieldState.invalid
                       ? theme.colors.content.error
-                      : theme.colors.content.base
+                      : theme.colors.accent.default
                   }
                   selectionHandleColor={
                     fieldState.invalid
                       ? theme.colors.content.error
-                      : theme.colors.content.base
+                      : theme.colors.accent.default
                   }
                   selectionColor={
                     fieldState.invalid
                       ? `${theme.colors.content.error.toString()}1F`
-                      : `${theme.colors.content.base.toString()}1F`
+                      : `${theme.colors.accent.default.toString()}1F`
                   }
                 />
               )}

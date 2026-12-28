@@ -15,7 +15,7 @@ import { VaultService } from "@/services/vault/credentials";
 export function DangerSection() {
   const { confirm } = useConfirm();
   const { performTapFeedback } = useHaptics();
-  const { theme } = useTheme()
+  const { theme } = useTheme();
   const { t } = useTranslation("storage", {
     keyPrefix: "screen.sections.danger",
   });
@@ -62,7 +62,10 @@ export function DangerSection() {
               <Section.Item.Trailing.Icon
                 name={{ android: "delete", ios: "trash" }}
                 color="error"
-                size={Platform.select({ ios: theme.size[5], default: theme.size[6] })}
+                size={Platform.select({
+                  ios: theme.size[5],
+                  default: theme.size[6],
+                })}
               />
             </Section.Item.Trailing>
           </Section.Item.Root>

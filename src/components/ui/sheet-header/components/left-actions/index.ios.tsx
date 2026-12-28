@@ -11,7 +11,7 @@ import type { SheetHeaderLeftActionsProps } from "./types";
 export function SheetHeaderLeftActions({
   children,
 }: SheetHeaderLeftActionsProps) {
-  const { theme } = useTheme()
+  const { theme } = useTheme();
 
   return (
     <Stack.Toolbar placement="left">

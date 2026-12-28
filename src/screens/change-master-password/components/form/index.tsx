@@ -220,9 +220,7 @@ export function ChangeMasterPasswordForm() {
                 value={field.value}
                 onBlur={field.onBlur}
                 editable={!isSubmitting}
-                accessibilityLabel={t(
-                  "fields.confirmNewPassword.placeholder",
-                )}
+                accessibilityLabel={t("fields.confirmNewPassword.placeholder")}
                 placeholder={t("fields.confirmNewPassword.placeholder")}
                 placeholderTextColor={theme.colors.content.muted}
                 keyboardAppearance={resolvedThemeOption}

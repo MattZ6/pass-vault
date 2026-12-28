@@ -1,7 +1,11 @@
 import { useEffect } from "react";
 import { useWindowDimensions, type View } from "react-native";
 import { usePanGesture } from "react-native-gesture-handler";
-import { useAnimatedRef, useSharedValue, withSpring } from "react-native-reanimated";
+import {
+  useAnimatedRef,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { SPRING_CONFIG } from "@/config/animations/spring";
@@ -20,7 +24,7 @@ type Input = {
 };
 
 export function useVaultWheelGesture({ onUnlocked, hintDelay }: Input) {
-  const { width } = useWindowDimensions()
+  const { width } = useWindowDimensions();
   const FORWARD_UNLOCK_DISTANCE = Math.round((width / 3) * 1.5);
 
   const wheelRef = useAnimatedRef<View>();
@@ -31,7 +35,11 @@ export function useVaultWheelGesture({ onUnlocked, hintDelay }: Input) {
   const hasInteracted = useSharedValue(false);
   const hasCrossedThreshold = useSharedValue(false);
 
-  const { performReleaseFeedback, performImpactFeedback, performConfirmFeedback } = useHaptics();
+  const {
+    performReleaseFeedback,
+    performImpactFeedback,
+    performConfirmFeedback,
+  } = useHaptics();
 
   const panGesture = usePanGesture({
     activeOffsetX: [-10, 10],
@@ -61,7 +69,8 @@ export function useVaultWheelGesture({ onUnlocked, hintDelay }: Input) {
           REST_ROTATION_DEG + rubberBandFactor * BACKWARD_ROTATION_RANGE_DEG;
       }
 
-      const isUnlocked = translationX >= FORWARD_UNLOCK_DISTANCE && !hasCrossedThreshold.value;
+      const isUnlocked =
+        translationX >= FORWARD_UNLOCK_DISTANCE && !hasCrossedThreshold.value;
 
       if (isUnlocked) {
         hasCrossedThreshold.value = true;

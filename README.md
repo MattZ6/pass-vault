@@ -58,11 +58,11 @@ Then open the project in your dev client.
 
 ## Scripts
 
-| Command          | Description                   |
-| ----------------- | ------------------------------ |
-| `bun typecheck`   | Type-checks the project        |
-| `bun lint:ci`     | Lints the project with Biome   |
-| `bun test`        | Runs the test suite            |
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `bun typecheck` | Type-checks the project      |
+| `bun lint:ci`   | Lints the project with Biome |
+| `bun test`      | Runs the test suite          |
 
 ## Security
 

@@ -40,7 +40,9 @@ export function HomeScreen() {
       console.error(error);
       Alert.alert(
         "loadCredentialsIntoStore failed",
-        error instanceof Error ? `${error.name}: ${error.message}` : String(error),
+        error instanceof Error
+          ? `${error.name}: ${error.message}`
+          : String(error),
       );
     });
   }, []);

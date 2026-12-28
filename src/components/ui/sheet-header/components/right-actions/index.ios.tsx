@@ -53,9 +53,7 @@ export function SheetHeaderRightActions({
                 fontFamily: theme.fontFamily.medium,
               }}
             >
-              <Stack.Toolbar.Label>
-                {label}
-              </Stack.Toolbar.Label>
+              <Stack.Toolbar.Label>{label}</Stack.Toolbar.Label>
             </Stack.Toolbar.Button>
           );
         }

@@ -92,7 +92,9 @@ export function EditCredentialPasswordForm({ credentialId }: Props) {
             <IconButton
               size={10}
               accessibilityLabel={t(
-                visible ? "password.actions.hide.label" : "password.actions.show.label",
+                visible
+                  ? "password.actions.hide.label"
+                  : "password.actions.show.label",
               )}
               onPress={handleToggleVisibility}
             >

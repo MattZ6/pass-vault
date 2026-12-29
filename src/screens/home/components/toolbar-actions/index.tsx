@@ -42,26 +42,36 @@ export function ToolbarActions() {
   }, [theme.colors.content.muted]);
 
   const handleNavigateToNewCredential = useCallback(() => {
-    router.push("/credentials/new");
-  }, [router.push]);
+    router.navigate("/credentials/new");
+  }, [router.navigate]);
 
   const handleNavigateToSettings = useCallback(() => {
-    router.push("/settings");
-  }, [router.push]);
+    router.navigate("/settings");
+  }, [router.navigate]);
 
   return (
-    <Stack.Toolbar placement="right">
-      <Stack.Toolbar.Button
-        accessibilityLabel={t("add_credential.label")}
-        icon={addIcon ?? undefined}
-        onPress={handleNavigateToNewCredential}
-      />
+    <>
+      <Stack.Toolbar placement="left">
+        <Stack.Toolbar.Button
+          accessibilityLabel={t("settings.label")}
+          icon={settingsIcon ?? undefined}
+          onPress={handleNavigateToSettings}
+          tintColor={theme.colors.content.muted}
+        />
+        <Stack.Toolbar.Spacer width={theme.spacing["2"]} />
+      </Stack.Toolbar>
 
-      <Stack.Toolbar.Button
-        accessibilityLabel={t("settings.label")}
-        icon={settingsIcon ?? undefined}
-        onPress={handleNavigateToSettings}
-      />
-    </Stack.Toolbar>
+      <Stack.Toolbar
+        placement="right"
+        buttonContainerColor={theme.colors.accent.element}
+      >
+        <Stack.Toolbar.Button
+          accessibilityLabel={t("add_credential.label")}
+          icon={addIcon ?? undefined}
+          onPress={handleNavigateToNewCredential}
+          tintColor={theme.colors.accent.content}
+        />
+      </Stack.Toolbar>
+    </>
   );
 }

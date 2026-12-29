@@ -15,6 +15,7 @@ export function getStyles(theme: Theme) {
       justifyContent: "center",
       height: theme.size[9],
       paddingHorizontal: theme.spacing[4],
+      borderRadius: theme.radii.full,
     },
   });
 }

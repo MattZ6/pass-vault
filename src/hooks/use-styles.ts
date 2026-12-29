@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import type { ImageStyle, TextStyle, ViewStyle } from "react-native";
 
 import type { Theme } from "@/styles/themes/types";
@@ -21,13 +20,12 @@ export function useStyles<T extends NamedStyles<T>>(
 ) {
   const { theme, resolvedThemeOption } = useTheme();
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Re-mount only when theme changes.
-  return useMemo(
-    () => ({
-      theme,
-      resolvedThemeOption,
-      styles: factory(theme),
-    }),
-    [theme],
-  );
+  // `factory` often closes over props besides `theme` (e.g. Text's
+  // `weight`/`typography`/`color`), so it must be re-run on every render,
+  // not only when `theme` changes, or styles go stale when those props change.
+  return {
+    theme,
+    resolvedThemeOption,
+    styles: factory(theme),
+  };
 }

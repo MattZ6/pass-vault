@@ -19,5 +19,13 @@ export function getStyles(theme: Theme, safeInsets: EdgeInsets) {
     searchInputWrapper: {
       paddingHorizontal: theme.spacing[4],
     },
+    stickyChipsOverlay: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      zIndex: 1,
+      backgroundColor: theme.colors.surface.base,
+    },
   });
 }

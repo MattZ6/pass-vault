@@ -10,12 +10,12 @@ export function ToolbarActions() {
   const { theme } = useTheme();
 
   const handleNavigateToSettings = useCallback(() => {
-    router.push("/settings");
-  }, [router.push]);
+    router.navigate("/settings");
+  }, [router.navigate]);
 
   const handleNavigateToNewCredential = useCallback(() => {
-    router.push("/credentials/new");
-  }, [router.push]);
+    router.navigate("/credentials/new");
+  }, [router.navigate]);
 
   return (
     <>
@@ -23,10 +23,9 @@ export function ToolbarActions() {
         <Stack.Toolbar.Button
           accessibilityLabel={t("settings.label")}
           onPress={handleNavigateToSettings}
-          tintColor={theme.colors.accent.content}
-        >
-          <Stack.Toolbar.Icon sf="ellipsis" />
-        </Stack.Toolbar.Button>
+          tintColor={theme.colors.content.base}
+          icon="ellipsis"
+        />
       </Stack.Toolbar>
 
       <Stack.Toolbar placement="right">
@@ -35,9 +34,8 @@ export function ToolbarActions() {
           onPress={handleNavigateToNewCredential}
           tintColor={theme.colors.accent.default}
           variant="prominent"
-        >
-          <Stack.Toolbar.Icon sf="plus" />
-        </Stack.Toolbar.Button>
+          icon="plus"
+        />
       </Stack.Toolbar>
     </>
   );

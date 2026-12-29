@@ -12,8 +12,8 @@ import {
   type NativeSyntheticEvent,
   View,
 } from "react-native";
-import type { SearchBarTextEventData } from "react-native-screens";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import type { SearchBarTextEventData } from "react-native-screens";
 
 import { useStyles } from "@/hooks/use-styles";
 
@@ -116,12 +116,12 @@ export function HomeScreen() {
       <Stack.Screen.Title
         large
         largeStyle={{
-          fontFamily: theme.fontFamily.bold,
-          color: theme.colors.content.base.toString(),
+          fontFamily: theme.fontFamily.semiBold,
+          color: theme.colors.content.base,
         }}
         style={{
-          fontFamily: theme.fontFamily.bold,
-          color: theme.colors.content.base.toString(),
+          fontFamily: theme.fontFamily.semiBold,
+          color: theme.colors.content.base,
         }}
       >
         {t("title")}

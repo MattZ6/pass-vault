@@ -51,7 +51,10 @@ export function ToolbarActions() {
 
   return (
     <>
-      <Stack.Toolbar placement="left">
+      <Stack.Toolbar
+        placement="left"
+        buttonContainerColor={theme.colors.surface.element}
+      >
         <Stack.Toolbar.Button
           accessibilityLabel={t("settings.label")}
           icon={settingsIcon ?? undefined}

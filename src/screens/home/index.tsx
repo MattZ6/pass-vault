@@ -170,6 +170,16 @@ export function HomeScreen() {
         />
       )}
 
+      {hasCredentials && (
+        <CategoryChips
+          options={filterOptions}
+          selectedId={selectedFilterId}
+          onSelect={setSelectedFilterId}
+          onAddPress={handleAddCategoryPress}
+          addAccessibilityLabel={tFilters("add.label")}
+        />
+      )}
+
       <LegendList
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
@@ -183,17 +193,6 @@ export function HomeScreen() {
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
         ItemSeparatorComponent={ItemSeparator}
-        ListHeaderComponent={
-          hasCredentials ? (
-            <CategoryChips
-              options={filterOptions}
-              selectedId={selectedFilterId}
-              onSelect={setSelectedFilterId}
-              onAddPress={handleAddCategoryPress}
-              addAccessibilityLabel={tFilters("add.label")}
-            />
-          ) : null
-        }
         ListEmptyComponent={
           hasCredentials ? <NoResultsState /> : <EmptyState />
         }

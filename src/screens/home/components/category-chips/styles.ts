@@ -4,12 +4,16 @@ import type { Theme } from "@/styles/themes/types";
 
 export function getStyles(theme: Theme) {
   return StyleSheet.create({
+    scrollView: {
+      flexGrow: 0,
+      backgroundColor: theme.colors.surface.base,
+    },
     container: {
       flexDirection: "row",
       alignItems: "center",
       gap: theme.spacing[2],
       paddingHorizontal: theme.spacing[4],
-      paddingBottom: theme.spacing[4],
+      paddingVertical: theme.spacing[3],
     },
     addButtonWrapper: {
       width: theme.size[9],

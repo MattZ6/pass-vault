@@ -16,7 +16,7 @@ export type MasterPasswordRecord = {
 export const MasterPasswordRepository = {
   getRecord: async () => {
     const stored = await ExpoSecureStore.getItemAsync(KEYS.RECORD, {
-      requireAuthentication: false,
+      requireAuthentication: "none",
     });
 
     if (!stored) {
@@ -27,28 +27,28 @@ export const MasterPasswordRepository = {
   },
   saveRecord: async (record: MasterPasswordRecord) => {
     await ExpoSecureStore.setItemAsync(KEYS.RECORD, JSON.stringify(record), {
-      requireAuthentication: false,
+      requireAuthentication: "none",
     });
   },
-  // Gated by requireAuthentication: true, so the OS (Face ID/Touch ID/
+  // Gated by requireAuthentication: "biometry", so the OS (Face ID/Touch ID/
   // fingerprint) is what protects this copy of the vault key, not the
   // master password. It's a convenience fast path, seeded only after a
   // successful password unlock — see MasterPasswordService.
   getBiometricVaultKey: async () => {
     return ExpoSecureStore.getItemAsync(KEYS.BIOMETRIC_VAULT_KEY, {
-      requireAuthentication: true,
+      requireAuthentication: "biometry",
     });
   },
   saveBiometricVaultKey: async (vaultKeySerialized: string) => {
     await ExpoSecureStore.setItemAsync(
       KEYS.BIOMETRIC_VAULT_KEY,
       vaultKeySerialized,
-      { requireAuthentication: true },
+      { requireAuthentication: "biometry" },
     );
   },
   deleteBiometricVaultKey: async () => {
     await ExpoSecureStore.deleteItemAsync(KEYS.BIOMETRIC_VAULT_KEY, {
-      requireAuthentication: true,
+      requireAuthentication: "biometry",
     });
   },
 };

@@ -11,12 +11,12 @@ type SaveKeyInput = {
 export const VaultRepository = {
   getKey: async () => {
     return ExpoSecureStore.getItemAsync(KEYS.VAULT, {
-      requireAuthentication: false,
+      requireAuthentication: "none",
     });
   },
   saveKey: async (input: SaveKeyInput) => {
     await ExpoSecureStore.setItemAsync(KEYS.VAULT, input.encryptedKey, {
-      requireAuthentication: false,
+      requireAuthentication: "none",
     });
   },
 };

@@ -5,7 +5,7 @@ import {
 import { Stack } from "expo-router";
 import { useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Platform, View } from "react-native";
+import { Alert, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useStyles } from "@/hooks/use-styles";
@@ -19,8 +19,9 @@ import { ItemSeparator } from "./components/item-separator";
 import { NoResultsState } from "./components/no-results-state";
 import { SearchInput } from "./components/search-input";
 import { ToolbarActions } from "./components/toolbar-actions";
-import { useCredentialsFilter } from "./hooks/use-credentials-filter";
+
 import type { MockedCredentialMeta } from "./hooks/use-credentials-filter";
+import { useCredentialsFilter } from "./hooks/use-credentials-filter";
 
 import { getStyles } from "./styles";
 
@@ -70,16 +71,8 @@ export function HomeScreen() {
   return (
     <>
       <Stack.Screen.Title
-        large
-        largeStyle={{
-          fontFamily: theme.fontFamily.bold,
-          color: theme.colors.content.base.toString(),
-        }}
         style={{
-          fontFamily: Platform.select({
-            android: theme.fontFamily.semiBold,
-            ios: theme.fontFamily.bold,
-          }),
+          fontFamily: theme.fontFamily.semiBold,
           color: theme.colors.content.base.toString(),
         }}
       >

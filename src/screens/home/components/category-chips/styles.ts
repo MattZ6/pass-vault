@@ -9,11 +9,15 @@ export function getStyles(theme: Theme) {
       backgroundColor: theme.colors.surface.base,
     },
     container: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: theme.spacing[2],
       paddingHorizontal: theme.spacing[4],
       paddingVertical: theme.spacing[3],
+    },
+    fadingEdgeLength: {
+      start: theme.size[4],
+      end: theme.size[4],
+    },
+    separator: {
+      width: theme.spacing[2],
     },
     addButtonWrapper: {
       width: theme.size[9],
@@ -21,6 +25,9 @@ export function getStyles(theme: Theme) {
       borderRadius: theme.radii.full,
       overflow: "hidden",
       backgroundColor: theme.colors.surface.element,
+    },
+    footer: {
+      marginLeft: theme.spacing[2],
     },
   });
 }

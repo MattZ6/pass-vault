@@ -4,13 +4,10 @@ import { useTranslation } from "react-i18next";
 
 import { SheetHeader } from "@/components/ui/sheet-header";
 
-import { useHaptics } from "@/hooks/use-haptics";
-
 import type { ChangeMasterPasswordSchemaType } from "@/screens/change-master-password/hooks/schema";
 import { useSubmitChangeMasterPasswordForm } from "@/screens/change-master-password/hooks/use-submit-change-master-password-form";
 
 export function ScreenHeader() {
-  const { performTapFeedback } = useHaptics();
   const form = useFormContext<ChangeMasterPasswordSchemaType>();
   const { submit } = useSubmitChangeMasterPasswordForm();
   const { t } = useTranslation("change-master-password", {
@@ -21,9 +18,8 @@ export function ScreenHeader() {
   });
 
   const handleSubmit = useCallback(() => {
-    performTapFeedback();
     submit();
-  }, [performTapFeedback, submit]);
+  }, [submit]);
 
   const disabled = !form.formState.isValid || form.formState.isSubmitting;
 

@@ -7,7 +7,6 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Section } from "@/components/ui/section";
 import { Text } from "@/components/ui/text";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { getStyles } from "./styles";
@@ -19,7 +18,6 @@ type Props = {
 
 export function NotesSection({ credentialId, notes }: Props) {
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
   const { t } = useTranslation("credential-details", {
     keyPrefix: "screen.sections.notes",
   });
@@ -32,11 +30,7 @@ export function NotesSection({ credentialId, notes }: Props) {
         <Section.Header.Title>{t("label")}</Section.Header.Title>
 
         <Link asChild href={`/credentials/${credentialId}/edit/notes`}>
-          <IconButton
-            size={10}
-            accessibilityLabel={t("actions.edit.label")}
-            onPress={performTapFeedback}
-          >
+          <IconButton size={10} accessibilityLabel={t("actions.edit.label")}>
             <SymbolView
               name={{ android: "edit", ios: "pencil" }}
               tintColor={theme.colors.content.element}

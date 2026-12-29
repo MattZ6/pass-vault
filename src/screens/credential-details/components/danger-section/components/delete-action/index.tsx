@@ -20,12 +20,12 @@ export function DeleteAction({ credentialId }: Props) {
   const { t } = useTranslation("credential-details", {
     keyPrefix: "screen.sections.danger.fields.delete",
   });
-  const { performTapFeedback } = useHaptics();
+  const { notifyWarning } = useHaptics();
   const { confirm } = useConfirm();
   const { theme } = useTheme();
 
   const handleDelete = useCallback(async () => {
-    performTapFeedback();
+    notifyWarning();
 
     const confirmed = await confirm({
       title: t("actions.delete.title"),
@@ -42,7 +42,7 @@ export function DeleteAction({ credentialId }: Props) {
     await VaultService.deleteCredential({ credentialId });
 
     router.back();
-  }, [confirm, credentialId, router.back, performTapFeedback, t]);
+  }, [confirm, credentialId, router.back, notifyWarning, t]);
 
   return (
     <Button onPress={handleDelete}>

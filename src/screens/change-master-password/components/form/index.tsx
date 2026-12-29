@@ -21,7 +21,7 @@ export function ChangeMasterPasswordForm() {
   const [currentVisible, setCurrentVisible] = useState(false);
   const [newVisible, setNewVisible] = useState(false);
   const { styles, theme, resolvedThemeOption } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
+  const { performLightImpactFeedback } = useHaptics();
   const form = useFormContext<ChangeMasterPasswordSchemaType>();
   const isSubmitting = form.formState.isSubmitting;
   const { t } = useTranslation("change-master-password", {
@@ -29,14 +29,14 @@ export function ChangeMasterPasswordForm() {
   });
 
   const handleToggleCurrentVisibility = useCallback(() => {
-    performTapFeedback();
+    performLightImpactFeedback();
     setCurrentVisible((current) => !current);
-  }, [performTapFeedback]);
+  }, [performLightImpactFeedback]);
 
   const handleToggleNewVisibility = useCallback(() => {
-    performTapFeedback();
+    performLightImpactFeedback();
     setNewVisible((current) => !current);
-  }, [performTapFeedback]);
+  }, [performLightImpactFeedback]);
 
   const showsMismatchError =
     !form.formState.errors.newPassword &&

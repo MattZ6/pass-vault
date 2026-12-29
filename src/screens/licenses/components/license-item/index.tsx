@@ -3,8 +3,6 @@ import { Linking } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 
-import { useHaptics } from "@/hooks/use-haptics";
-
 type Props = {
   name: string;
   licenses: string;
@@ -12,10 +10,7 @@ type Props = {
 };
 
 export function LicenseItem({ name, licenses, licenseUrl }: Props) {
-  const { performTapFeedback } = useHaptics();
-
   function handlePress() {
-    performTapFeedback();
     Linking.openURL(licenseUrl);
   }
 

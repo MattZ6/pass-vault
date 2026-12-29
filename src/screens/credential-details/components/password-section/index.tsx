@@ -25,13 +25,14 @@ type Props = {
 export function PasswordSection({ credentialId }: Props) {
   const [password, setPassword] = useState<string | null>(null);
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback, notifySuccess, notifyFailure } = useHaptics();
+  const { performLightImpactFeedback, notifySuccess, notifyFailure } =
+    useHaptics();
   const { t } = useTranslation("credential-details", {
     keyPrefix: "screen.sections.password",
   });
 
   const handleShowPassword = useCallback(async () => {
-    performTapFeedback();
+    performLightImpactFeedback();
 
     try {
       const isEnrolled =
@@ -59,12 +60,12 @@ export function PasswordSection({ credentialId }: Props) {
       console.log(error); // TODO: tratar aqui o erro
       notifyFailure();
     }
-  }, [performTapFeedback, credentialId, notifyFailure, notifySuccess]);
+  }, [performLightImpactFeedback, credentialId, notifyFailure, notifySuccess]);
 
   const handleHidePassword = useCallback(() => {
-    performTapFeedback();
+    performLightImpactFeedback();
     setPassword(null);
-  }, [performTapFeedback]);
+  }, [performLightImpactFeedback]);
 
   useEffect(() => {
     return () => setPassword(null);
@@ -76,11 +77,7 @@ export function PasswordSection({ credentialId }: Props) {
         <Section.Header.Title>{t("label")}</Section.Header.Title>
 
         <Link asChild href={`/credentials/${credentialId}/edit/password`}>
-          <IconButton
-            size={10}
-            accessibilityLabel={t("actions.edit.label")}
-            onPress={performTapFeedback}
-          >
+          <IconButton size={10} accessibilityLabel={t("actions.edit.label")}>
             <SymbolView
               name={{ android: "edit", ios: "pencil" }}
               tintColor={theme.colors.content.element}

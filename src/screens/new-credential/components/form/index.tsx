@@ -26,7 +26,7 @@ export function CreateCredentialForm() {
   const router = useRouter();
   const { resolvedThemeOption } = useTheme();
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback, notifySuccess, notifyFailure } = useHaptics();
+  const { notifySuccess, notifyFailure } = useHaptics();
   const { control, handleSubmit, formState, setFocus } = useNewCredentialForm();
   const { t } = useTranslation("new-credential", { keyPrefix: "screen.form" });
 
@@ -49,9 +49,8 @@ export function CreateCredentialForm() {
   );
 
   const handleSubmitPress = useCallback(() => {
-    performTapFeedback();
     handleSubmit(onSubmit, notifyFailure)();
-  }, [handleSubmit, onSubmit, performTapFeedback, notifyFailure]);
+  }, [handleSubmit, onSubmit, notifyFailure]);
 
   return (
     <View style={styles.container}>

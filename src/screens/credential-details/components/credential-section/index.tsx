@@ -6,7 +6,6 @@ import { Card } from "@/components/ui/card";
 import { IconButton } from "@/components/ui/icon-button";
 import { Section } from "@/components/ui/section";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { getStyles } from "./styles";
@@ -25,7 +24,6 @@ export function CredentialSection({
   website,
 }: Props) {
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
   const { t } = useTranslation("credential-details", {
     keyPrefix: "screen.sections.credential",
   });
@@ -48,7 +46,6 @@ export function CredentialSection({
               <IconButton
                 size={10}
                 accessibilityLabel={t("fields.provider.actions.edit.label")}
-                onPress={performTapFeedback}
               >
                 <SymbolView
                   name={{ android: "edit", ios: "pencil" }}
@@ -76,7 +73,6 @@ export function CredentialSection({
               <IconButton
                 size={10}
                 accessibilityLabel={t("fields.username.actions.edit.label")}
-                onPress={performTapFeedback}
               >
                 <SymbolView
                   name={{ android: "edit", ios: "pencil" }}
@@ -108,7 +104,6 @@ export function CredentialSection({
                     ? "fields.website.actions.edit.label"
                     : "fields.website.actions.add.label",
                 )}
-                onPress={performTapFeedback}
               >
                 <SymbolView
                   name={{

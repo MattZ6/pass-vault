@@ -5,7 +5,6 @@ import { View } from "react-native";
 import { Button } from "@/components/ui/button/index";
 import { Section } from "@/components/ui/section";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { getStyles } from "./styles";
@@ -18,12 +17,11 @@ type Props = {
 };
 
 export function MenuItem({ title, leadingIcon, href, hasNews }: Props) {
-  const { performTapFeedback } = useHaptics();
   const { styles } = useStyles(getStyles);
 
   return (
     <Link href={href} asChild>
-      <Button onPress={performTapFeedback}>
+      <Button>
         <Section.Item.Root>
           <Section.Item.Leading>
             <Section.Item.Leading.Icon name={leadingIcon} />

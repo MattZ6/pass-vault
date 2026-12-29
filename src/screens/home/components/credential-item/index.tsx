@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { Text } from "@/components/ui/text";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
@@ -18,7 +17,6 @@ type Props = {
 };
 
 export function CredentialItem({ credential }: Props) {
-  const { performTapFeedback } = useHaptics();
   const { resolvedThemeOption } = useTheme();
   const { styles } = useStyles(
     (input) => getStyles(input, resolvedThemeOption),
@@ -28,7 +26,7 @@ export function CredentialItem({ credential }: Props) {
   return (
     <View style={styles.wrapper}>
       <Link href={`/credentials/${credential.id}`} asChild>
-        <Button onPress={performTapFeedback}>
+        <Button>
           <Section.Item.Root style={styles.button}>
             <Section.Item.Leading style={styles.iconContainer}>
               <Text

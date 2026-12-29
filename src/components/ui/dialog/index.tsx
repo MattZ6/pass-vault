@@ -1,7 +1,6 @@
 import { AlertDialog, Host, Text, TextButton } from "@expo/ui/jetpack-compose";
 import { useCallback } from "react";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
 
 import type { DialogProps } from "./types";
@@ -17,23 +16,18 @@ export function Dialog({
   onConfirm,
 }: DialogProps) {
   const { theme, resolvedThemeOption } = useTheme();
-  const { performTapFeedback } = useHaptics();
 
   const handleCancel = useCallback(() => {
-    performTapFeedback();
-
     if (onCancel) {
       onCancel();
     }
-  }, [performTapFeedback, onCancel]);
+  }, [onCancel]);
 
   const handleConfirm = useCallback(() => {
-    performTapFeedback();
-
     if (onConfirm) {
       onConfirm();
     }
-  }, [performTapFeedback, onConfirm]);
+  }, [onConfirm]);
 
   return (
     <Host matchContents colorScheme={resolvedThemeOption}>

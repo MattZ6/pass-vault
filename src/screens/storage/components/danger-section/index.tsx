@@ -14,14 +14,14 @@ import { VaultService } from "@/services/vault/credentials";
 
 export function DangerSection() {
   const { confirm } = useConfirm();
-  const { performTapFeedback } = useHaptics();
+  const { notifyWarning } = useHaptics();
   const { theme } = useTheme();
   const { t } = useTranslation("storage", {
     keyPrefix: "screen.sections.danger",
   });
 
   const handleDelete = useCallback(async () => {
-    performTapFeedback();
+    notifyWarning();
 
     const confirmed = await confirm({
       title: t("fields.delete.actions.delete.title"),
@@ -38,7 +38,7 @@ export function DangerSection() {
     // TODO: request biometrics
 
     await VaultService.deleteAllCredentials();
-  }, [confirm, performTapFeedback, t]);
+  }, [confirm, notifyWarning, t]);
 
   return (
     <Section.Root>

@@ -4,8 +4,6 @@ import { useTranslation } from "react-i18next";
 
 import { SheetHeader } from "@/components/ui/sheet-header";
 
-import { useHaptics } from "@/hooks/use-haptics";
-
 import type { EditCredentialUsernameSchemaType } from "@/screens/edit-username/hooks/schema";
 import { useSubmitCredentialUsernameForm } from "@/screens/edit-username/hooks/use-submit-credential-username-form";
 
@@ -14,7 +12,6 @@ type Props = {
 };
 
 export function ScreenHeader({ credentialId }: Props) {
-  const { performTapFeedback } = useHaptics();
   const form = useFormContext<EditCredentialUsernameSchemaType>();
   const { submit } = useSubmitCredentialUsernameForm();
   const { t } = useTranslation("edit-username", { keyPrefix: "meta" });
@@ -23,9 +20,8 @@ export function ScreenHeader({ credentialId }: Props) {
   });
 
   const handleSubmit = useCallback(() => {
-    performTapFeedback();
     submit({ credentialId });
-  }, [performTapFeedback, submit, credentialId]);
+  }, [submit, credentialId]);
 
   return (
     <SheetHeader.Root>

@@ -1,12 +1,11 @@
 import { Link, Stack } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { type Insets, View } from "react-native";
 
 import { IconButton } from "@/components/ui/icon-button";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { getStyles } from "./styles";
@@ -14,7 +13,6 @@ import { getStyles } from "./styles";
 export function ToolbarActions() {
   const { t } = useTranslation("home", { keyPrefix: "toolbar.actions" });
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
 
   const hitSlop = useMemo(() => {
     const leftButton: Insets = {
@@ -34,11 +32,6 @@ export function ToolbarActions() {
     };
   }, [theme.spacing]);
 
-  const handlePress = useCallback(
-    () => performTapFeedback(),
-    [performTapFeedback],
-  );
-
   return (
     <Stack.Toolbar placement="right" asChild>
       <View style={styles.actionsContainer}>
@@ -46,7 +39,6 @@ export function ToolbarActions() {
           <IconButton
             accessibilityLabel={t("add_credential.label")}
             hitSlop={hitSlop.leftButton}
-            onPress={handlePress}
           >
             <SymbolView
               name={{ android: "add" }}
@@ -59,7 +51,6 @@ export function ToolbarActions() {
           <IconButton
             accessibilityLabel={t("settings.label")}
             hitSlop={hitSlop.rightButton}
-            onPress={handlePress}
           >
             <SymbolView
               name={{ android: "more_horiz" }}

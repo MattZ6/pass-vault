@@ -2,6 +2,8 @@ import { useRouter } from "expo-router";
 import { useCallback } from "react";
 import { useFormContext } from "react-hook-form";
 
+import { useHaptics } from "@/hooks/use-haptics";
+
 import { VaultService } from "@/services/vault/credentials";
 
 import type { EditCredentialPasswordSchemaType } from "./schema";
@@ -17,17 +19,24 @@ type SubmitInput = {
 export function useSubmitCredentialPasswordForm() {
   const router = useRouter();
   const form = useFormContext<EditCredentialPasswordSchemaType>();
+  const { notifySuccess, notifyFailure } = useHaptics();
 
   const onSubmit = useCallback(
     async (input: OnSubmitInput) => {
-      await VaultService.updateCredentialPassword({
-        credentialId: input.credentialId,
-        password: input.password,
-      });
+      try {
+        await VaultService.updateCredentialPassword({
+          credentialId: input.credentialId,
+          password: input.password,
+        });
 
-      router.back();
+        notifySuccess();
+        router.back();
+      } catch (error) {
+        notifyFailure();
+        throw error;
+      }
     },
-    [router.back],
+    [router.back, notifySuccess, notifyFailure],
   );
 
   const submit = useCallback(

@@ -1,15 +1,12 @@
 import type { ReactNode } from "react";
-import { Pressable, type PressableProps, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { useStyles } from "@/hooks/use-styles";
 
-import { getStyles, type IconButtonStyledOptions } from "./styles";
+import { getStyles } from "./styles";
+import type { IconButtonProps } from "./types";
 
-export type IconButtonProps = Omit<
-  PressableProps,
-  "android_disableSound" | "android_ripple" | "style"
-> &
-  Partial<IconButtonStyledOptions>;
+export type { IconButtonProps } from "./types";
 
 export function IconButton({
   children,

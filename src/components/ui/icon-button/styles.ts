@@ -1,11 +1,8 @@
 import { StyleSheet } from "react-native";
 
-import type { SizeOptions } from "@/styles/themes/tokens/size";
 import type { Theme } from "@/styles/themes/types";
 
-export type IconButtonStyledOptions = {
-  size: SizeOptions;
-};
+import type { IconButtonStyledOptions } from "./types";
 
 export function getStyles(theme: Theme, options: IconButtonStyledOptions) {
   return StyleSheet.create({

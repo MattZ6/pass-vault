@@ -12,7 +12,6 @@ export function getStyles(
   };
 
   return StyleSheet.create({
-    wrapper: {},
     button: {
       padding: theme.spacing["3"],
     },

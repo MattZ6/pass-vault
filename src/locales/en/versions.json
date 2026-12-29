@@ -1,4 +1,33 @@
 {
+  "v0.8.0": {
+    "paragraphs": [
+      "This release gives Pass Vault a fresh look. Violet is now the app's accent color, and the Geist font replaces Poppins across every screen.",
+      "The Home screen was redesigned too: a refreshed header, a new search field, and a cleaner password list with aligned dividers and refreshed icons.",
+      "Haptic feedback is now more subtle, showing up only at moments that matter, like copying or revealing a password and confirming key actions. Behind the scenes, Android build fixes and internal adjustments make the app more stable."
+    ],
+    "sections": [
+      {
+        "type": "highlights",
+        "title": "Highlights",
+        "highlights": [
+          "New accent color: Violet",
+          "New font: Geist",
+          "Redesigned Home with search and a refreshed header",
+          "Cleaner, better organized password list",
+          "More subtle, intentional haptic feedback",
+          "Android build and stability fixes"
+        ]
+      }
+    ],
+    "note": {
+      "title": "Dev note",
+      "content": [
+        "This release was about giving Pass Vault a stronger visual identity — color, font, and a cleaner Home — before moving on to the credential creation and viewing flow, which is the next focus.",
+        "Behind the scenes, we fixed a styling bug that kept some screens from updating correctly, and resolved Android build issues that were blocking the development client.",
+        "A smaller step than the last release, but one that leaves a more solid foundation for what's next."
+      ]
+    }
+  },
   "v0.7.0": {
     "paragraphs": [
       "This release finally brings Pass Vault to iPhone, after an app that, until now, only ran well on Android.",

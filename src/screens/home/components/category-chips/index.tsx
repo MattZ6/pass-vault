@@ -14,11 +14,19 @@ import { useStyles } from "@/hooks/use-styles";
 
 import { Chip } from "./components/chip";
 import { getStyles } from "./styles";
-import type { CategoryChipOption, CategoryChipsProps } from "./types";
 
-export type { CategoryChipOption } from "./types";
+export type CategoryChipOption = {
+  id: string;
+  label: string;
+};
 
-type Props = CategoryChipsProps;
+type Props = {
+  options: CategoryChipOption[];
+  selectedId: string;
+  onSelect: (id: string) => void;
+  onAddPress: () => void;
+  addAccessibilityLabel: string;
+};
 
 // Android only: same reasoning as the chips themselves — the row scrolls,
 // so the "+" button shouldn't ripple on the first touch of a flick, and

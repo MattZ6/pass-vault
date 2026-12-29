@@ -1,254 +1,254 @@
 {
-    "@expo-google-fonts/geist@0.4.2": {
-        "licenses": "MIT AND OFL-1.1",
-        "repository": "https://github.com/expo/google-fonts",
-        "licenseUrl": "https://github.com/expo/google-fonts/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "@expo/ui@59.0.6": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "@hookform/resolvers@7.0.37": {
-        "licenses": "MIT",
-        "repository": "https://github.com/react-hook-form/resolvers",
-        "licenseUrl": "https://github.com/react-hook-form/resolvers/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "@legendapp/list@3.10.0": {
-        "licenses": "MIT",
-        "repository": "github:LegendApp/legend-list",
-        "licenseUrl": "github:LegendApp/legend-list",
-        "parents": "pass-vault"
-    },
-    "@tanstack/react-query@5.109.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/TanStack/query",
-        "licenseUrl": "https://github.com/TanStack/query/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-application@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-constants@59.0.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-crypto@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-dev-client@59.0.4": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-device@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-font@59.0.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-linking@59.0.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-local-authentication@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-localization@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-navigation-bar@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-quick-actions@6.0.2": {
-        "licenses": "MIT",
-        "repository": "https://github.com/evanbacon/expo-quick-actions",
-        "licenseUrl": "https://github.com/evanbacon/expo-quick-actions/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-router@59.0.7": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-secure-store@59.0.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-splash-screen@59.0.5": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-status-bar@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-symbols@59.0.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo-system-ui@59.0.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "expo@59.0.7": {
-        "licenses": "MIT",
-        "repository": "https://github.com/expo/expo",
-        "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "i18next@27.2.17": {
-        "licenses": "MIT",
-        "repository": "https://github.com/i18next/i18next",
-        "licenseUrl": "https://github.com/i18next/i18next/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-hook-form@7.94.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/react-hook-form/react-hook-form",
-        "licenseUrl": "https://github.com/react-hook-form/react-hook-form/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-i18next@18.0.5": {
-        "licenses": "MIT",
-        "repository": "https://github.com/i18next/react-i18next",
-        "licenseUrl": "https://github.com/i18next/react-i18next/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-gesture-handler@3.5.2": {
-        "licenses": "MIT",
-        "repository": "https://github.com/software-mansion/react-native-gesture-handler",
-        "licenseUrl": "https://github.com/software-mansion/react-native-gesture-handler/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-keyboard-controller@1.25.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-        "licenseUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-mmkv@4.3.2": {
-        "licenses": "MIT",
-        "repository": "https://github.com/mrousavy/react-native-mmkv",
-        "licenseUrl": "https://github.com/mrousavy/react-native-mmkv",
-        "parents": "pass-vault"
-    },
-    "react-native-nitro-modules@0.37.2": {
-        "licenses": "MIT",
-        "repository": "https://github.com/margelo/nitro",
-        "licenseUrl": "https://github.com/margelo/nitro/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-pulsar@1.7.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/software-mansion/pulsar",
-        "licenseUrl": "https://github.com/software-mansion/pulsar/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-quick-base64@3.0.3": {
-        "licenses": "MIT",
-        "repository": "https://github.com/craftzdog/react-native-quick-base64",
-        "licenseUrl": "https://github.com/craftzdog/react-native-quick-base64/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-quick-crypto@1.1.12": {
-        "licenses": "MIT",
-        "repository": "https://github.com/margelo/react-native-quick-crypto",
-        "licenseUrl": "https://github.com/margelo/react-native-quick-crypto",
-        "parents": "pass-vault"
-    },
-    "react-native-reanimated@4.8.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/software-mansion/react-native-reanimated",
-        "licenseUrl": "https://github.com/software-mansion/react-native-reanimated/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-safe-area-context@5.11.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/appandflow/react-native-safe-area-context",
-        "licenseUrl": "https://github.com/appandflow/react-native-safe-area-context/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-screens@4.31.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/software-mansion/react-native-screens",
-        "licenseUrl": "https://github.com/software-mansion/react-native-screens/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-svg@15.16.2": {
-        "licenses": "MIT",
-        "repository": "https://github.com/software-mansion/react-native-svg",
-        "licenseUrl": "https://github.com/software-mansion/react-native-svg/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native-worklets@0.14.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/software-mansion/react-native-reanimated",
-        "licenseUrl": "https://github.com/software-mansion/react-native-reanimated/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react-native@0.89.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/react/react-native",
-        "licenseUrl": "https://github.com/react/react-native/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "react@19.3.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/react/react",
-        "licenseUrl": "https://github.com/react/react/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "zod@4.6.7": {
-        "licenses": "MIT",
-        "repository": "https://github.com/colinhacks/zod",
-        "licenseUrl": "https://github.com/colinhacks/zod/raw/master/LICENSE",
-        "parents": "pass-vault"
-    },
-    "zustand@5.1.1": {
-        "licenses": "MIT",
-        "repository": "https://github.com/pmndrs/zustand",
-        "licenseUrl": "https://github.com/pmndrs/zustand/raw/master/LICENSE",
-        "parents": "pass-vault"
-    }
+  "@expo-google-fonts/geist@0.4.2": {
+    "licenses": "MIT AND OFL-1.1",
+    "repository": "https://github.com/expo/google-fonts",
+    "licenseUrl": "https://github.com/expo/google-fonts/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "@expo/ui@59.0.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "@hookform/resolvers@7.0.37": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react-hook-form/resolvers",
+    "licenseUrl": "https://github.com/react-hook-form/resolvers/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "@legendapp/list@3.10.0": {
+    "licenses": "MIT",
+    "repository": "github:LegendApp/legend-list",
+    "licenseUrl": "github:LegendApp/legend-list",
+    "parents": "pass-vault"
+  },
+  "@tanstack/react-query@5.109.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/TanStack/query",
+    "licenseUrl": "https://github.com/TanStack/query/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-application@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-constants@59.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-crypto@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-dev-client@59.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-device@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-font@59.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-linking@59.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-local-authentication@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-localization@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-navigation-bar@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-quick-actions@6.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/evanbacon/expo-quick-actions",
+    "licenseUrl": "https://github.com/evanbacon/expo-quick-actions/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-router@59.0.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-secure-store@59.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-splash-screen@59.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-status-bar@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-symbols@59.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo-system-ui@59.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "expo@59.0.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/expo/expo",
+    "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "i18next@27.2.17": {
+    "licenses": "MIT",
+    "repository": "https://github.com/i18next/i18next",
+    "licenseUrl": "https://github.com/i18next/i18next/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-hook-form@7.94.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react-hook-form/react-hook-form",
+    "licenseUrl": "https://github.com/react-hook-form/react-hook-form/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-i18next@18.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/i18next/react-i18next",
+    "licenseUrl": "https://github.com/i18next/react-i18next/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-gesture-handler@3.5.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/software-mansion/react-native-gesture-handler",
+    "licenseUrl": "https://github.com/software-mansion/react-native-gesture-handler/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-keyboard-controller@1.25.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+    "licenseUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-mmkv@4.3.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/mrousavy/react-native-mmkv",
+    "licenseUrl": "https://github.com/mrousavy/react-native-mmkv",
+    "parents": "pass-vault"
+  },
+  "react-native-nitro-modules@0.37.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/margelo/nitro",
+    "licenseUrl": "https://github.com/margelo/nitro/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-pulsar@1.7.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/software-mansion/pulsar",
+    "licenseUrl": "https://github.com/software-mansion/pulsar/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-quick-base64@3.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/craftzdog/react-native-quick-base64",
+    "licenseUrl": "https://github.com/craftzdog/react-native-quick-base64/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-quick-crypto@1.1.12": {
+    "licenses": "MIT",
+    "repository": "https://github.com/margelo/react-native-quick-crypto",
+    "licenseUrl": "https://github.com/margelo/react-native-quick-crypto",
+    "parents": "pass-vault"
+  },
+  "react-native-reanimated@4.8.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/software-mansion/react-native-reanimated",
+    "licenseUrl": "https://github.com/software-mansion/react-native-reanimated/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-safe-area-context@5.11.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/appandflow/react-native-safe-area-context",
+    "licenseUrl": "https://github.com/appandflow/react-native-safe-area-context/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-screens@4.31.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/software-mansion/react-native-screens",
+    "licenseUrl": "https://github.com/software-mansion/react-native-screens/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-svg@15.16.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/software-mansion/react-native-svg",
+    "licenseUrl": "https://github.com/software-mansion/react-native-svg/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native-worklets@0.14.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/software-mansion/react-native-reanimated",
+    "licenseUrl": "https://github.com/software-mansion/react-native-reanimated/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react-native@0.89.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react-native",
+    "licenseUrl": "https://github.com/react/react-native/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "react@19.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react",
+    "licenseUrl": "https://github.com/react/react/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "zod@4.6.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/colinhacks/zod",
+    "licenseUrl": "https://github.com/colinhacks/zod/raw/master/LICENSE",
+    "parents": "pass-vault"
+  },
+  "zustand@5.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/pmndrs/zustand",
+    "licenseUrl": "https://github.com/pmndrs/zustand/raw/master/LICENSE",
+    "parents": "pass-vault"
+  }
 }

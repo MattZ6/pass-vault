@@ -13,7 +13,7 @@
     "lint:ci": "biome lint .",
     "format": "biome format --write",
     "test": "bun test",
-    "licenses:generate": "bunx npm-license-crawler -onlyDirectDependencies -json ./src/assets/licenses.json"
+    "licenses:generate": "bunx npm-license-crawler -onlyDirectDependencies -json ./src/assets/licenses.json && biome format --write ./src/assets/licenses.json"
   },
   "dependencies": {
     "@expo-google-fonts/geist": "0.4.2",

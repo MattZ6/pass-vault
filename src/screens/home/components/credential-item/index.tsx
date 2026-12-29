@@ -8,12 +8,12 @@ import { Text } from "@/components/ui/text";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
-import type { CredentialMeta } from "@/store/credentials/slices/meta.slice";
+import type { MockedCredentialMeta } from "../../hooks/use-credentials-filter";
 
 import { getStyles } from "./styles";
 
 type Props = {
-  credential: CredentialMeta;
+  credential: MockedCredentialMeta;
 };
 
 export function CredentialItem({ credential }: Props) {
@@ -51,7 +51,14 @@ export function CredentialItem({ credential }: Props) {
             </Section.Item.Content>
 
             <Section.Item.Trailing>
-              <Section.Item.Trailing.Icon />
+              {credential.mockIsFavorite ? (
+                <Section.Item.Trailing.Icon
+                  name={{ ios: "heart.fill", android: "favorite" }}
+                  color="error"
+                />
+              ) : (
+                <Section.Item.Trailing.Icon />
+              )}
             </Section.Item.Trailing>
           </Section.Item.Root>
         </Button>

@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import type { EdgeInsets } from "react-native-safe-area-context";
 import type { Theme } from "@/styles/themes/types";
 
@@ -8,8 +8,11 @@ export function getStyles(theme: Theme, safeInsets: EdgeInsets) {
       flex: 1,
     },
     scrollContainer: {
-      paddingTop: theme.spacing[4],
-      paddingBottom: theme.spacing[4] + safeInsets.bottom,
+      paddingTop: Platform.select({ ios: 0, default: theme.spacing[2] }),
+      paddingBottom: Platform.select({
+        ios: 0,
+        default: theme.spacing[4] + safeInsets.bottom,
+      }),
     },
     fixedHeader: {
       gap: theme.spacing[3],

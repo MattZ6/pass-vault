@@ -17,6 +17,11 @@
   },
   "changelog": {
     "meta": {
+      "v0.8.0": {
+        "title": "A new look for the vault",
+        "excerpt": "Pass Vault got a new visual identity, with the Violet accent color and the Geist font, plus a redesigned Home with search, a refreshed header, and a cleaner list.",
+        "date": "2026-12-29"
+      },
       "v0.7.0": {
         "title": "On iPhone, without tracking",
         "excerpt": "Pass Vault now runs properly on iPhone, with a friendlier onboarding animation, easier-to-browse licenses, and every analytics and crash-reporting tool removed from the app.",

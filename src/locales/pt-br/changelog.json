@@ -17,6 +17,11 @@
   },
   "changelog": {
     "meta": {
+      "v0.8.0": {
+        "title": "Uma nova cara para o cofre",
+        "excerpt": "O Pass Vault ganhou uma nova identidade visual, com a cor Violet e a fonte Geist, além de uma Home redesenhada com busca, cabeçalho renovado e uma lista mais limpa.",
+        "date": "2026-12-29"
+      },
       "v0.7.0": {
         "title": "No iPhone, sem rastreamento",
         "excerpt": "O Pass Vault agora roda corretamente no iPhone, com uma nova animação de boas-vindas, licenças mais fáceis de navegar e a remoção de todas as ferramentas de análise e relatório de falhas do app.",

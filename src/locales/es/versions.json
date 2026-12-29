@@ -1,4 +1,33 @@
 {
+  "v0.8.0": {
+    "paragraphs": [
+      "Esta versión le da a Pass Vault una cara nueva. El Violet ahora es el color de acento de la app, y la fuente Geist reemplaza a Poppins en todas las pantallas.",
+      "La pantalla de inicio también fue rediseñada: un encabezado renovado, un nuevo campo de búsqueda y una lista de contraseñas más prolija, con divisores alineados e íconos renovados.",
+      "Las vibraciones del dispositivo ahora son más sutiles, apareciendo solo en momentos que realmente importan, como copiar o revelar una contraseña y confirmar acciones clave. Detrás de escena, correcciones de compilación en Android y ajustes internos hacen que la app sea más estable."
+    ],
+    "sections": [
+      {
+        "type": "highlights",
+        "title": "Aspectos destacados",
+        "highlights": [
+          "Nuevo color de acento: Violet",
+          "Nueva fuente: Geist",
+          "Home rediseñada con búsqueda y encabezado renovado",
+          "Lista de contraseñas más prolija y organizada",
+          "Vibraciones más sutiles e intencionales",
+          "Correcciones de compilación y estabilidad en Android"
+        ]
+      }
+    ],
+    "note": {
+      "title": "Nota del desarrollador",
+      "content": [
+        "Esta versión fue sobre darle a Pass Vault una identidad visual más fuerte -color, fuente y una Home más prolija- antes de avanzar hacia el flujo de creación y visualización de contraseñas, que es el próximo foco.",
+        "Detrás de escena, corregimos un error de estilos que no se actualizaban correctamente en algunas pantallas, y resolvimos problemas de compilación en Android que bloqueaban el cliente de desarrollo.",
+        "Un paso más pequeño que el de la versión anterior, pero que deja una base más sólida para lo que viene."
+      ]
+    }
+  },
   "v0.7.0": {
     "paragraphs": [
       "Esta versión finalmente trae Pass Vault al iPhone, después de una app que hasta ahora solo funcionaba bien en Android.",

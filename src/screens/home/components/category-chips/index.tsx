@@ -115,6 +115,7 @@ export function CategoryChips({
             <SymbolView
               name={{ ios: "plus", android: "add" }}
               tintColor={theme.colors.content.muted}
+              size={Platform.select({ ios: 16, default: 24 })}
             />
           </IconButton>
         </View>

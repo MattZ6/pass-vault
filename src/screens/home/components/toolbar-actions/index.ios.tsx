@@ -2,22 +2,17 @@ import { Stack, useRouter } from "expo-router";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useHaptics } from "@/hooks/use-haptics";
-
 export function ToolbarActions() {
   const router = useRouter();
   const { t } = useTranslation("home", { keyPrefix: "toolbar.actions" });
-  const { performTapFeedback } = useHaptics();
 
   const handleNavigateToSettings = useCallback(() => {
-    performTapFeedback();
     router.push("/settings");
-  }, [router.push, performTapFeedback]);
+  }, [router.push]);
 
   const handleNavigateToNewCredential = useCallback(() => {
-    performTapFeedback();
     router.push("/credentials/new");
-  }, [router.push, performTapFeedback]);
+  }, [router.push]);
 
   return (
     <>

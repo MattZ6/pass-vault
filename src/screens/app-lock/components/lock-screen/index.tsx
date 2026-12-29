@@ -52,7 +52,8 @@ export function LockScreen({ onUnlock }: Props) {
   const { styles, theme, resolvedThemeOption } = useStyles((input) =>
     getStyles(input, safeInsets),
   );
-  const { performTapFeedback, notifySuccess, notifyFailure } = useHaptics();
+  const { performLightImpactFeedback, notifySuccess, notifyFailure } =
+    useHaptics();
   const { data: biometrics } = useBiometrics();
   const { t } = useTranslation("app-lock", { keyPrefix: "screen" });
 
@@ -72,27 +73,21 @@ export function LockScreen({ onUnlock }: Props) {
       onUnlock(vaultKey);
     } catch (error) {
       console.log(error); // TODO: tratar aqui o erro
+      notifyFailure();
     }
-  }, [notifySuccess, onUnlock]);
+  }, [notifySuccess, notifyFailure, onUnlock]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: Only run once, when the lock screen first appears.
   useEffect(() => {
     handleUnlockWithBiometrics();
   }, []);
 
-  const handleBiometricButtonPress = useCallback(() => {
-    performTapFeedback();
-    handleUnlockWithBiometrics();
-  }, [performTapFeedback, handleUnlockWithBiometrics]);
-
   const handleToggleVisibility = useCallback(() => {
-    performTapFeedback();
+    performLightImpactFeedback();
     setVisible((current) => !current);
-  }, [performTapFeedback]);
+  }, [performLightImpactFeedback]);
 
   const handleUnlockWithPassword = useCallback(async () => {
-    performTapFeedback();
-
     if (!password.trim()) {
       return;
     }
@@ -111,7 +106,7 @@ export function LockScreen({ onUnlock }: Props) {
       setHasFailed(true);
       setIsSubmitting(false);
     }
-  }, [password, performTapFeedback, notifySuccess, notifyFailure, onUnlock]);
+  }, [password, notifySuccess, notifyFailure, onUnlock]);
 
   useAnnounceOnChange(hasFailed ? t("errors.incorrect") : undefined);
 
@@ -217,7 +212,7 @@ export function LockScreen({ onUnlock }: Props) {
           <IconButton
             size={12}
             accessibilityLabel={t("actions.biometric.label")}
-            onPress={handleBiometricButtonPress}
+            onPress={handleUnlockWithBiometrics}
           >
             <SymbolView
               name={biometricIconName}

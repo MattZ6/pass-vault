@@ -23,7 +23,7 @@ type Props = {
 export function EditCredentialPasswordForm({ credentialId }: Props) {
   const [visible, setVisible] = useState(false);
   const { styles, theme, resolvedThemeOption } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
+  const { performLightImpactFeedback } = useHaptics();
   const form = useFormContext<EditCredentialPasswordSchemaType>();
   const { submit } = useSubmitCredentialPasswordForm();
   const { t } = useTranslation("edit-password", {
@@ -31,9 +31,9 @@ export function EditCredentialPasswordForm({ credentialId }: Props) {
   });
 
   const handleToggleVisibility = useCallback(() => {
-    performTapFeedback();
+    performLightImpactFeedback();
     setVisible((current) => !current);
-  }, [performTapFeedback]);
+  }, [performLightImpactFeedback]);
 
   useLayoutEffect(() => {
     setTimeout(() => {
@@ -73,17 +73,17 @@ export function EditCredentialPasswordForm({ credentialId }: Props) {
                   cursorColor={
                     fieldState.invalid
                       ? theme.colors.content.error
-                      : theme.colors.content.base
+                      : theme.colors.accent.default
                   }
                   selectionHandleColor={
                     fieldState.invalid
                       ? theme.colors.content.error
-                      : theme.colors.content.base
+                      : theme.colors.accent.default
                   }
                   selectionColor={
                     fieldState.invalid
                       ? `${theme.colors.content.error.toString()}1F`
-                      : `${theme.colors.content.base.toString()}1F`
+                      : `${theme.colors.accent.default.toString()}1F`
                   }
                 />
               )}

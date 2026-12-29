@@ -6,7 +6,6 @@ import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import { Text } from "@/components/ui/text";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { getStyles } from "./styles";
@@ -24,7 +23,6 @@ type Props = {
 
 export function ReleasesList({ releases }: Props) {
   const { styles } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
 
   return (
     <Card color="element">
@@ -33,7 +31,7 @@ export function ReleasesList({ releases }: Props) {
           {index !== 0 && <Section.Divider style={styles.divider} />}
 
           <Link asChild href={`/settings/changelog/${release.tag}`}>
-            <Button onPress={performTapFeedback}>
+            <Button>
               <Section.Item.Root>
                 <Section.Item.Leading style={styles.leading}>
                   <Text

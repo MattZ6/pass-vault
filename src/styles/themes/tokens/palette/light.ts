@@ -29,4 +29,18 @@ export const palette: Palette = {
     11: "#ce2c31",
     12: "#641723",
   },
+  violet: {
+    1: "#fdfcfe",
+    2: "#faf8ff",
+    3: "#f4f0fe",
+    4: "#ebe4ff",
+    5: "#e1d9ff",
+    6: "#d4cafe",
+    7: "#c2b5f5",
+    8: "#aa99ec",
+    9: "#6e56cf",
+    10: "#654dc4",
+    11: "#6550b9",
+    12: "#2f265f",
+  },
 };

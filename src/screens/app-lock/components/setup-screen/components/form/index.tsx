@@ -28,7 +28,7 @@ type Props = {
 export function SetupMasterPasswordForm({ onSetupComplete }: Props) {
   const [visible, setVisible] = useState(false);
   const { styles, theme, resolvedThemeOption } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
+  const { performLightImpactFeedback } = useHaptics();
   const form = useFormContext<SetupMasterPasswordSchemaType>();
   const { submit, isSubmitting, hasFailed } = useSubmitSetupMasterPasswordForm({
     onSetupComplete,
@@ -36,14 +36,13 @@ export function SetupMasterPasswordForm({ onSetupComplete }: Props) {
   const { t } = useTranslation("app-lock", { keyPrefix: "screen.setup" });
 
   const handleToggleVisibility = useCallback(() => {
-    performTapFeedback();
+    performLightImpactFeedback();
     setVisible((current) => !current);
-  }, [performTapFeedback]);
+  }, [performLightImpactFeedback]);
 
   const handleSubmit = useCallback(() => {
-    performTapFeedback();
     submit();
-  }, [performTapFeedback, submit]);
+  }, [submit]);
 
   const showsMismatchError =
     !form.formState.errors.password &&
@@ -88,17 +87,17 @@ export function SetupMasterPasswordForm({ onSetupComplete }: Props) {
                   cursorColor={
                     fieldState.invalid
                       ? theme.colors.content.error
-                      : theme.colors.content.base
+                      : theme.colors.accent.default
                   }
                   selectionHandleColor={
                     fieldState.invalid
                       ? theme.colors.content.error
-                      : theme.colors.content.base
+                      : theme.colors.accent.default
                   }
                   selectionColor={
                     fieldState.invalid
                       ? `${theme.colors.content.error.toString()}1F`
-                      : `${theme.colors.content.base.toString()}1F`
+                      : `${theme.colors.accent.default.toString()}1F`
                   }
                 />
               )}
@@ -151,17 +150,17 @@ export function SetupMasterPasswordForm({ onSetupComplete }: Props) {
                 cursorColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionHandleColor={
                   fieldState.invalid
                     ? theme.colors.content.error
-                    : theme.colors.content.base
+                    : theme.colors.accent.default
                 }
                 selectionColor={
                   fieldState.invalid
                     ? `${theme.colors.content.error.toString()}1F`
-                    : `${theme.colors.content.base.toString()}1F`
+                    : `${theme.colors.accent.default.toString()}1F`
                 }
               />
             )}

@@ -1,8 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Alert, type AlertButton } from "react-native";
 
-import { useHaptics } from "@/hooks/use-haptics";
-
 import type { DialogProps } from "./types";
 
 // @expo/ui/swift-ui's Alert presents by attaching SwiftUI's .alert()
@@ -26,7 +24,6 @@ export function Dialog({
   confirmLabel,
   onConfirm,
 }: DialogProps) {
-  const { performTapFeedback } = useHaptics();
   const wasOpenRef = useRef(isOpen);
 
   useEffect(() => {
@@ -43,20 +40,14 @@ export function Dialog({
       buttons.push({
         text: cancelLabel,
         style: "cancel",
-        onPress: () => {
-          performTapFeedback();
-          onCancel?.();
-        },
+        onPress: onCancel,
       });
     }
 
     buttons.push({
       text: confirmLabel,
       style: destructive ? "destructive" : "default",
-      onPress: () => {
-        performTapFeedback();
-        onConfirm();
-      },
+      onPress: onConfirm,
     });
 
     Alert.alert(title, description, buttons);
@@ -69,7 +60,6 @@ export function Dialog({
     destructive,
     onCancel,
     onConfirm,
-    performTapFeedback,
   ]);
 
   return null;

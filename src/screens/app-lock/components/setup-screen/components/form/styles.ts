@@ -34,11 +34,11 @@ export function getStyles(theme: Theme) {
       alignItems: "center",
       justifyContent: "center",
       height: theme.size[11],
-      backgroundColor: theme.colors.content.base,
+      backgroundColor: theme.colors.accent.default,
     },
     buttonText: {
       textAlign: "center",
-      color: theme.colors.surface.base,
+      color: theme.colors.accent.content,
     },
     buttonTextDisabled: {
       color: theme.colors.content.element,

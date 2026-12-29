@@ -7,14 +7,6 @@ import { usePreferences } from "./use-preferences";
 export function useHaptics() {
   const { hapticsEnabled } = usePreferences();
 
-  const performTapFeedback = useCallback(() => {
-    if (!hapticsEnabled) {
-      return;
-    }
-
-    HapticsService.performTapFeedback();
-  }, [hapticsEnabled]);
-
   const performSelectFeedback = useCallback(() => {
     if (!hapticsEnabled) {
       return;
@@ -29,6 +21,14 @@ export function useHaptics() {
     }
 
     HapticsService.performDragFeedback();
+  }, [hapticsEnabled]);
+
+  const performLightImpactFeedback = useCallback(() => {
+    if (!hapticsEnabled) {
+      return;
+    }
+
+    HapticsService.performLightImpactFeedback();
   }, [hapticsEnabled]);
 
   const performReleaseFeedback = useCallback(() => {
@@ -71,14 +71,23 @@ export function useHaptics() {
     HapticsService.performFailureNotificationFeedback();
   }, [hapticsEnabled]);
 
+  const notifyWarning = useCallback(() => {
+    if (!hapticsEnabled) {
+      return;
+    }
+
+    HapticsService.performWarningNotificationFeedback();
+  }, [hapticsEnabled]);
+
   return {
-    performTapFeedback,
     performSelectFeedback,
     performDragFeedback,
     performReleaseFeedback,
     performImpactFeedback,
+    performLightImpactFeedback,
     performConfirmFeedback,
     notifySuccess,
     notifyFailure,
+    notifyWarning,
   };
 }

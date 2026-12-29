@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
 import { useFormContext } from "react-hook-form";
 
+import { useHaptics } from "@/hooks/use-haptics";
+
 import type { VaultKey } from "@/services/vault/key";
 import { MasterPasswordService } from "@/services/vault/master-password";
 
@@ -14,6 +16,7 @@ export function useSubmitSetupMasterPasswordForm({ onSetupComplete }: Input) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
   const form = useFormContext<SetupMasterPasswordSchemaType>();
+  const { notifySuccess, notifyFailure } = useHaptics();
 
   const onSubmit = useCallback(
     async (values: SetupMasterPasswordSchemaType) => {
@@ -25,14 +28,16 @@ export function useSubmitSetupMasterPasswordForm({ onSetupComplete }: Input) {
           password: values.password,
         });
 
+        notifySuccess();
         onSetupComplete(vaultKey);
       } catch (error) {
         console.log(error); // TODO: tratar aqui o erro
+        notifyFailure();
         setHasFailed(true);
         setIsSubmitting(false);
       }
     },
-    [onSetupComplete],
+    [onSetupComplete, notifySuccess, notifyFailure],
   );
 
   const submit = useCallback(() => {

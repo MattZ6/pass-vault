@@ -61,11 +61,11 @@ function RootStack() {
               default: theme.colors.surface.base.toString(),
             }),
           },
-          presentation: "formSheet",
-          sheetAllowedDetents: Platform.select({
-            ios: [1],
-            default: [0.8, 1],
+          presentation: Platform.select({
+            ios: "formSheet",
+            default: "card",
           }),
+          sheetAllowedDetents: [1],
           contentStyle: {
             backgroundColor: theme.colors.surface.elevated,
           },

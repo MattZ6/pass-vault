@@ -36,7 +36,7 @@ type Props = {
 
 export function Chip({ label, selected, onPress }: Props) {
   const { performSelectFeedback } = useHaptics();
-  const { styles, theme } = useStyles(getStyles);
+  const { styles, theme, resolvedThemeOption } = useStyles(getStyles);
 
   const selectedProgress = useSharedValue(selected ? 1 : 0);
 
@@ -63,7 +63,9 @@ export function Chip({ label, selected, onPress }: Props) {
       [0, 1],
       [
         theme.colors.content.muted.toString(),
-        theme.colors.accent.content.toString(),
+        resolvedThemeOption === "light"
+          ? theme.colors.accent.default.toString()
+          : theme.colors.accent.content.toString(),
       ],
     ),
   }));

@@ -5,7 +5,7 @@
     "": {
       "name": "pass-vault",
       "dependencies": {
-        "@expo-google-fonts/poppins": "0.4.1",
+        "@expo-google-fonts/geist": "0.4.2",
         "@expo/ui": "59.0.6",
         "@hookform/resolvers": "7.0.37",
         "@legendapp/list": "3.10.0",
@@ -231,9 +231,9 @@
 
     "@craftzdog/react-native-buffer": ["@craftzdog/react-native-buffer@6.1.3", "", { "dependencies": { "base64-js": "^1.5.1", "ieee754": "^1.2.1", "react-native-quick-base64": "^3.0.0" } }, "sha512-vDIdi27iRDrP6u7eUT9zis67Yhz+zSdBXbRDL3EP0thnOqZdRsX1z0F2mzCImzLvJIs1cOwr5+vIth3BOBNhyw=="],
 
-    "@expo-google-fonts/material-symbols": ["@expo-google-fonts/material-symbols@0.4.57", "", {}, "sha512-LMvHJBq8WUwSUOTJsO8Q18gJHnnY/IYwMgcNxMPZc6p3z2EhGOPKM1fBjwdz38Y6ce+Wgr6ZBLfTPGkqb5/sGw=="],
+    "@expo-google-fonts/geist": ["@expo-google-fonts/geist@0.4.2", "", {}, "sha512-cTsqJRQrvK5EniTVwH7UDK18RFf9Bc6yxciAuM936aViQ+eR6j3mLEI2rQkJXz5JP9kwtn8tHJviDyZ0ulH6oA=="],
 
-    "@expo-google-fonts/poppins": ["@expo-google-fonts/poppins@0.4.1", "", {}, "sha512-LiX5oEryJqDt3UmWwr4oqf11hGMz/JEffkkNcZ3UtGwyoMFzXmBmTwcrAWrEttxypxmLNmPykDg+CY2VjKve9A=="],
+    "@expo-google-fonts/material-symbols": ["@expo-google-fonts/material-symbols@0.4.57", "", {}, "sha512-LMvHJBq8WUwSUOTJsO8Q18gJHnnY/IYwMgcNxMPZc6p3z2EhGOPKM1fBjwdz38Y6ce+Wgr6ZBLfTPGkqb5/sGw=="],
 
     "@expo/cli": ["@expo/cli@59.0.6", "", { "dependencies": { "2g": "^1.0.1", "@expo/code-signing-certificates": "0.1.0-canary.2", "@expo/config": "~59.0.4", "@expo/config-plugins": "~59.0.4", "@expo/devcert": "^1.2.2", "@expo/env": "~2.7.0", "@expo/image-utils": "^0.13.1", "@expo/inline-modules": "^0.3.4", "@expo/json-file": "^11.3.0", "@expo/log-box": "^59.0.3", "@expo/log-box-utils": "^59.0.0", "@expo/metro": "~58.1.1", "@expo/metro-config": "59.0.6", "@expo/metro-file-map": "^59.0.0", "@expo/osascript": "^2.9.0", "@expo/package-manager": "^1.15.0", "@expo/platforms": "^59.0.0", "@expo/plist": "^0.11.1", "@expo/prebuild-config": "^59.0.4", "@expo/require-utils": "^59.0.0", "@expo/router-server": "^59.0.4", "@expo/schema-utils": "^59.0.0", "@expo/spawn-async": "^1.8.0", "@expo/ws-tunnel": "^2.1.2", "@expo/xcpretty": "^4.4.6", "@react-native/asset-utils": "0.89.1", "@react-native/dev-middleware": "0.89.1", "@react-native/js-polyfills": "0.89.1", "accepts": "^1.3.8", "agent-cli-detector": "^0.1.8", "arg": "^5.0.2", "bplist-creator": "0.1.0", "bplist-parser": "^0.3.1", "chalk": "^4.0.0", "ci-info": "^3.3.0", "compression": "^1.8.2", "connect": "^3.7.0", "dnssd-advertise": "^1.1.6", "expo-server": "^59.0.1", "fetch-nodeshim": "^0.4.10", "lan-network": "^0.2.1", "multitars": "^1.0.2", "npm-package-arg": "^11.0.0", "ora": "^3.4.0", "picomatch": "^4.0.4", "pretty-format": "^29.7.0", "progress": "^2.0.3", "prompts": "^2.3.2", "resolve-from": "^5.0.0", "sandbox-cli-detector": "^0.2.0", "semver": "^7.7.4", "send": "^0.19.0", "slugify": "^1.3.4", "stacktrace-parser": "^0.1.10", "structured-headers": "^0.4.1", "terminal-link": "^2.1.1", "tinyglobby": "^0.2.15", "toqr": "^0.1.1", "wrap-ansi": "^7.0.0", "ws": "^8.23.1" }, "peerDependencies": { "expo": "*", "expo-mcp": "*", "expo-router": "*", "react-native": "*" }, "optionalPeers": ["expo-mcp", "expo-router", "react-native"], "bin": { "expo-internal": "bin/cli.js" } }, "sha512-oTcR2vUD+nMyzfvPrNk7Yoi3K92/XF/jKyNtv2Cc+S9mf6Zvn4EUYAzM4xloCZD6m5kpxX3OOnnWqBWpMTz4UA=="],
 
@@ -779,7 +779,7 @@
 
     "http-errors": ["http-errors@2.0.1", "", { "dependencies": { "depd": "~2.0.0", "inherits": "~2.0.4", "setprototypeof": "~1.2.0", "statuses": "~2.0.2", "toidentifier": "~1.0.1" } }, "sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ=="],
 
-    "https-proxy-agent": ["https-proxy-agent@7.0.6", "", { "dependencies": { "agent-base": "^7.1.2", "debug": "4" } }, "sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw=="],
+    "https-proxy-agent": ["https-proxy-agent@7.0.7", "", { "dependencies": { "agent-base": "^7.1.2", "debug": "4" } }, "sha512-4dSsCwudKOIIbrSiIobseg/r+lweE7/fM6i7pfyi3XfWfESIDDy2J2hPD8WkrYpQdMSUVXoneLItp6yU0+9pLQ=="],
 
     "i18next": ["i18next@27.2.17", "", { "peerDependencies": { "typescript": "^5 || ^6 || ^7" }, "optionalPeers": ["typescript"] }, "sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w=="],
 

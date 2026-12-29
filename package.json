@@ -13,10 +13,10 @@
     "lint:ci": "biome lint .",
     "format": "biome format --write",
     "test": "bun test",
-    "licenses:generate": "bunx npm-license-crawler -onlyDirectDependencies -json ./src/assets/licenses.json"
+    "licenses:generate": "bunx npm-license-crawler -onlyDirectDependencies -json ./src/assets/licenses.json && biome format --write ./src/assets/licenses.json"
   },
   "dependencies": {
-    "@expo-google-fonts/poppins": "0.4.1",
+    "@expo-google-fonts/geist": "0.4.2",
     "@expo/ui": "59.0.6",
     "@hookform/resolvers": "7.0.37",
     "@legendapp/list": "3.10.0",

@@ -23,13 +23,14 @@ type Props = {
 export function CurrentPasswordSection({ credentialId }: Props) {
   const [password, setPassword] = useState<string | null>(null);
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback, notifySuccess, notifyFailure } = useHaptics();
+  const { performLightImpactFeedback, notifySuccess, notifyFailure } =
+    useHaptics();
   const { t } = useTranslation("edit-password", {
     keyPrefix: "screen.sections.current",
   });
 
   const handleShowPassword = useCallback(async () => {
-    performTapFeedback();
+    performLightImpactFeedback();
 
     try {
       const isEnrolled =
@@ -57,12 +58,12 @@ export function CurrentPasswordSection({ credentialId }: Props) {
       console.log(error); // TODO: tratar aqui o erro
       notifyFailure();
     }
-  }, [performTapFeedback, credentialId, notifyFailure, notifySuccess]);
+  }, [performLightImpactFeedback, credentialId, notifyFailure, notifySuccess]);
 
   const handleHidePassword = useCallback(() => {
-    performTapFeedback();
+    performLightImpactFeedback();
     setPassword(null);
-  }, [performTapFeedback]);
+  }, [performLightImpactFeedback]);
 
   useEffect(() => {
     return () => setPassword(null);

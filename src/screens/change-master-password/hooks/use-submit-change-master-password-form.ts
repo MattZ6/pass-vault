@@ -2,6 +2,8 @@ import { useRouter } from "expo-router";
 import { useCallback } from "react";
 import { useFormContext } from "react-hook-form";
 
+import { useHaptics } from "@/hooks/use-haptics";
+
 import {
   IncorrectMasterPasswordError,
   MasterPasswordService,
@@ -12,6 +14,7 @@ import type { ChangeMasterPasswordSchemaType } from "./schema";
 export function useSubmitChangeMasterPasswordForm() {
   const router = useRouter();
   const form = useFormContext<ChangeMasterPasswordSchemaType>();
+  const { notifySuccess, notifyFailure } = useHaptics();
 
   const onSubmit = useCallback(
     async (values: ChangeMasterPasswordSchemaType) => {
@@ -21,8 +24,11 @@ export function useSubmitChangeMasterPasswordForm() {
           newPassword: values.newPassword,
         });
 
+        notifySuccess();
         router.back();
       } catch (error) {
+        notifyFailure();
+
         if (error instanceof IncorrectMasterPasswordError) {
           form.setError("currentPassword", { type: "manual" });
         } else {
@@ -31,7 +37,7 @@ export function useSubmitChangeMasterPasswordForm() {
         }
       }
     },
-    [router.back, form.setError],
+    [router.back, form.setError, notifySuccess, notifyFailure],
   );
 
   const submit = useCallback(() => {

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useLanguage } from "@/hooks/use-language";
 import { useStyles } from "@/hooks/use-styles";
 
@@ -33,7 +32,6 @@ const now = new Date();
 export function LatestReleaseCard({ release }: Props) {
   const { language } = useLanguage();
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
   const hasUnreadVersion = useChangelogStore((s) => s.hasUnreadVersion);
 
   const releaseDate = DateUtils.formatDate(release.date, {
@@ -44,7 +42,7 @@ export function LatestReleaseCard({ release }: Props) {
   return (
     <Card color="element">
       <Link asChild href={`/settings/changelog/${release.tag}`}>
-        <Button onPress={performTapFeedback}>
+        <Button>
           <View style={styles.content}>
             <View style={styles.header}>
               <View style={styles.left}>

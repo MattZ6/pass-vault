@@ -6,24 +6,20 @@ import { View } from "react-native";
 
 import { IconButton } from "@/components/ui/icon-button";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { getStyles } from "./styles";
 
 export function SheetHeaderBackButton() {
   const router = useRouter();
-  const { performTapFeedback } = useHaptics();
   const { styles, theme } = useStyles(getStyles);
   const { t } = useTranslation("common", { keyPrefix: "actions" });
 
   const handleBack = useCallback(() => {
-    performTapFeedback();
-
     if (router.canGoBack()) {
       router.back();
     }
-  }, [router.canGoBack, router.back, performTapFeedback]);
+  }, [router.canGoBack, router.back]);
 
   return (
     <View style={styles.wrapper}>

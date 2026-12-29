@@ -8,18 +8,14 @@ import { Section } from "@/components/ui/section";
 
 import { stores } from "@/config/stores";
 
-import { useHaptics } from "@/hooks/use-haptics";
-
 export function ExploreSection() {
-  const { performTapFeedback } = useHaptics();
   const { t } = useTranslation("application", {
     keyPrefix: "screen.sections.explore",
   });
 
   const handleOpenPlayStore = useCallback(() => {
-    performTapFeedback();
     Linking.openURL(stores.playStore.url);
-  }, [performTapFeedback]);
+  }, []);
 
   return (
     <Section.Root>

@@ -13,21 +13,12 @@ import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { Chip } from "./components/chip";
-import { GlassBackground } from "./components/glass-background";
 import { getStyles } from "./styles";
+import type { CategoryChipOption, CategoryChipsProps } from "./types";
 
-export type CategoryChipOption = {
-  id: string;
-  label: string;
-};
+export type { CategoryChipOption } from "./types";
 
-type Props = {
-  options: CategoryChipOption[];
-  selectedId: string;
-  onSelect: (id: string) => void;
-  onAddPress: () => void;
-  addAccessibilityLabel: string;
-};
+type Props = CategoryChipsProps;
 
 // Android only: same reasoning as the chips themselves — the row scrolls,
 // so the "+" button shouldn't ripple on the first touch of a flick, and
@@ -90,44 +81,40 @@ export function CategoryChips({
   );
 
   return (
-    <View style={styles.rowContainer}>
-      <GlassBackground />
-
-      <LegendList
-        ref={listRef}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        fadingEdgeLength={styles.fadingEdgeLength}
-        style={styles.scrollView}
-        contentContainerStyle={styles.container}
-        data={options}
-        // Without this, LegendList recycles each chip's rendered item and
-        // skips re-rendering it when only `selectedId` changes (the `data`
-        // array itself stays the same reference/content).
-        extraData={selectedId}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        ItemSeparatorComponent={ItemSeparator}
-        ListFooterComponentStyle={styles.footer}
-        ListFooterComponent={
-          <View style={styles.addButtonWrapper}>
-            <IconButton
-              size={9}
-              accessibilityLabel={addAccessibilityLabel}
-              onPress={handleAddPress}
-              {...(Platform.OS === "android" && {
-                hitSlop: ANDROID_HIT_SLOP,
-                unstable_pressDelay: ANDROID_PRESS_DELAY,
-              })}
-            >
-              <SymbolView
-                name={{ ios: "plus", android: "add" }}
-                tintColor={theme.colors.content.muted}
-              />
-            </IconButton>
-          </View>
-        }
-      />
-    </View>
+    <LegendList
+      ref={listRef}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      fadingEdgeLength={styles.fadingEdgeLength}
+      style={styles.scrollView}
+      contentContainerStyle={styles.container}
+      data={options}
+      // Without this, LegendList recycles each chip's rendered item and
+      // skips re-rendering it when only `selectedId` changes (the `data`
+      // array itself stays the same reference/content).
+      extraData={selectedId}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      ItemSeparatorComponent={ItemSeparator}
+      ListFooterComponentStyle={styles.footer}
+      ListFooterComponent={
+        <View style={styles.addButtonWrapper}>
+          <IconButton
+            size={9}
+            accessibilityLabel={addAccessibilityLabel}
+            onPress={handleAddPress}
+            {...(Platform.OS === "android" && {
+              hitSlop: ANDROID_HIT_SLOP,
+              unstable_pressDelay: ANDROID_PRESS_DELAY,
+            })}
+          >
+            <SymbolView
+              name={{ ios: "plus", android: "add" }}
+              tintColor={theme.colors.content.muted}
+            />
+          </IconButton>
+        </View>
+      }
+    />
   );
 }

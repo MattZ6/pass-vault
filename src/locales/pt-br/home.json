@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Pass Vault"
+    "title": "Senhas"
   },
   "toolbar": {
     "actions": {
@@ -12,11 +12,36 @@
       }
     }
   },
+  "search": {
+    "placeholder": "Buscar",
+    "clear": {
+      "label": "Limpar busca"
+    }
+  },
+  "filters": {
+    "all": {
+      "label": "Todas"
+    },
+    "favorites": {
+      "label": "Favoritos"
+    },
+    "mock_categories": {
+      "work": "Trabalho",
+      "personal": "Pessoal"
+    },
+    "add": {
+      "label": "Adicionar categoria"
+    }
+  },
   "list": {
     "empty": {
       "title": "Seu cofre está vazio",
       "description": "Adicione sua primeira senha para começar",
       "hint": "Toque para continuar"
+    },
+    "no_results": {
+      "title": "Nenhuma senha encontrada",
+      "description": "Tente buscar por outro termo ou escolher outro filtro"
     }
   }
 }

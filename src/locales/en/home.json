@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Pass Vault"
+    "title": "Passwords"
   },
   "toolbar": {
     "actions": {
@@ -12,11 +12,36 @@
       }
     }
   },
+  "search": {
+    "placeholder": "Search",
+    "clear": {
+      "label": "Clear search"
+    }
+  },
+  "filters": {
+    "all": {
+      "label": "All"
+    },
+    "favorites": {
+      "label": "Favorites"
+    },
+    "mock_categories": {
+      "work": "Work",
+      "personal": "Personal"
+    },
+    "add": {
+      "label": "Add category"
+    }
+  },
   "list": {
     "empty": {
       "title": "Your vault is empty",
       "description": "Add your first password to get started",
       "hint": "Tap to continue"
+    },
+    "no_results": {
+      "title": "No passwords found",
+      "description": "Try searching for something else or choosing another filter"
     }
   }
 }

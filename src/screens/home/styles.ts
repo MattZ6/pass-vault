@@ -10,7 +10,22 @@ export function getStyles(theme: Theme, safeInsets: EdgeInsets) {
     scrollContainer: {
       paddingTop: theme.spacing[4],
       paddingBottom: theme.spacing[4] + safeInsets.bottom,
+    },
+    fixedHeader: {
+      gap: theme.spacing[3],
+      paddingTop: theme.spacing[2],
+      backgroundColor: theme.colors.surface.base,
+    },
+    searchInputWrapper: {
       paddingHorizontal: theme.spacing[4],
+    },
+    stickyChipsOverlay: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      zIndex: 1,
+      backgroundColor: theme.colors.surface.base,
     },
   });
 }

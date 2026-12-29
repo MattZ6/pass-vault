@@ -1,9 +1,10 @@
 import {
   LegendList,
+  type LegendListRef,
   type LegendListRenderItemProps,
 } from "@legendapp/list/react-native";
 import { SymbolView } from "expo-symbols";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Platform, View } from "react-native";
 
 import { IconButton } from "@/components/ui/icon-button";
@@ -48,11 +49,33 @@ export function CategoryChips({
 }: Props) {
   const { styles, theme } = useStyles(getStyles);
   const { performSelectFeedback } = useHaptics();
+  const listRef = useRef<LegendListRef>(null);
+  const isFirstRenderRef = useRef(true);
 
   function handleAddPress() {
     performSelectFeedback();
     onAddPress();
   }
+
+  useEffect(() => {
+    // Skip on mount — the initially selected chip has no reason to scroll.
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+
+    const index = options.findIndex((option) => option.id === selectedId);
+
+    if (index === -1) {
+      return;
+    }
+
+    listRef.current?.scrollToIndex({
+      index,
+      animated: true,
+      viewPosition: 0.5,
+    });
+  }, [selectedId, options]);
 
   const renderItem = useCallback(
     ({ item }: LegendListRenderItemProps<CategoryChipOption>) => (
@@ -67,6 +90,7 @@ export function CategoryChips({
 
   return (
     <LegendList
+      ref={listRef}
       horizontal
       showsHorizontalScrollIndicator={false}
       fadingEdgeLength={styles.fadingEdgeLength}

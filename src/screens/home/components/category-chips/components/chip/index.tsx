@@ -71,6 +71,10 @@ export function Chip({ label, selected, onPress }: Props) {
   }));
 
   function handlePress() {
+    if (selected) {
+      return;
+    }
+
     performSelectFeedback();
     onPress();
   }

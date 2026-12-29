@@ -2,11 +2,7 @@ import { StyleSheet } from "react-native";
 
 import type { Theme } from "@/styles/themes/types";
 
-export type ChipStyledOptions = {
-  selected: boolean;
-};
-
-export function getStyles(theme: Theme, options: ChipStyledOptions) {
+export function getStyles(theme: Theme) {
   return StyleSheet.create({
     wrapper: {
       height: theme.size[9],
@@ -19,14 +15,6 @@ export function getStyles(theme: Theme, options: ChipStyledOptions) {
       justifyContent: "center",
       height: theme.size[9],
       paddingHorizontal: theme.spacing[4],
-      backgroundColor: options.selected
-        ? theme.colors.accent.element
-        : theme.colors.surface.element,
-    },
-    label: {
-      color: options.selected
-        ? theme.colors.accent.default
-        : theme.colors.content.muted,
     },
   });
 }

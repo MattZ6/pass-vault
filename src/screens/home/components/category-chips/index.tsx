@@ -73,6 +73,10 @@ export function CategoryChips({
       style={styles.scrollView}
       contentContainerStyle={styles.container}
       data={options}
+      // Without this, LegendList recycles each chip's rendered item and
+      // skips re-rendering it when only `selectedId` changes (the `data`
+      // array itself stays the same reference/content).
+      extraData={selectedId}
       renderItem={renderItem}
       keyExtractor={(item) => item.id}
       ItemSeparatorComponent={ItemSeparator}

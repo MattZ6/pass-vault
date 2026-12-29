@@ -1,4 +1,11 @@
+import { useEffect } from "react";
 import { Platform, View } from "react-native";
+import Animated, {
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
@@ -7,6 +14,8 @@ import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { getStyles } from "./styles";
+
+const AnimatedText = Animated.createAnimatedComponent(Text);
 
 // Android only: the chips row scrolls, and without this the ripple fires on
 // the first touch of a flick instead of waiting to see if it's actually a
@@ -17,6 +26,8 @@ const ANDROID_PRESS_DELAY = 200;
 // so neighboring chips' hit areas meet without overlapping.
 const ANDROID_HIT_SLOP = { top: 8, bottom: 8, left: 4, right: 4 };
 
+const SELECTION_ANIMATION_DURATION = 180;
+
 type Props = {
   label: string;
   selected: boolean;
@@ -25,7 +36,37 @@ type Props = {
 
 export function Chip({ label, selected, onPress }: Props) {
   const { performSelectFeedback } = useHaptics();
-  const { styles } = useStyles((theme) => getStyles(theme, { selected }));
+  const { styles, theme } = useStyles(getStyles);
+
+  const selectedProgress = useSharedValue(selected ? 1 : 0);
+
+  useEffect(() => {
+    selectedProgress.value = withTiming(selected ? 1 : 0, {
+      duration: SELECTION_ANIMATION_DURATION,
+    });
+  }, [selected, selectedProgress]);
+
+  const animatedContentStyle = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(
+      selectedProgress.value,
+      [0, 1],
+      [
+        theme.colors.surface.element.toString(),
+        theme.colors.accent.element.toString(),
+      ],
+    ),
+  }));
+
+  const animatedLabelStyle = useAnimatedStyle(() => ({
+    color: interpolateColor(
+      selectedProgress.value,
+      [0, 1],
+      [
+        theme.colors.content.muted.toString(),
+        theme.colors.accent.content.toString(),
+      ],
+    ),
+  }));
 
   function handlePress() {
     performSelectFeedback();
@@ -43,11 +84,15 @@ export function Chip({ label, selected, onPress }: Props) {
           unstable_pressDelay: ANDROID_PRESS_DELAY,
         })}
       >
-        <View style={styles.content}>
-          <Text weight="medium" typography="bodySmall" style={styles.label}>
+        <Animated.View style={[styles.content, animatedContentStyle]}>
+          <AnimatedText
+            weight="medium"
+            typography="bodySmall"
+            style={animatedLabelStyle}
+          >
             {label}
-          </Text>
-        </View>
+          </AnimatedText>
+        </Animated.View>
       </Button>
     </View>
   );

@@ -30,10 +30,10 @@ export function CategoryChips({
   addAccessibilityLabel,
 }: Props) {
   const { styles, theme } = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
+  const { performSelectFeedback } = useHaptics();
 
   function handleAddPress() {
-    performTapFeedback();
+    performSelectFeedback();
     onAddPress();
   }
 

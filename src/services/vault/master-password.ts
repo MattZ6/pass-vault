@@ -62,8 +62,8 @@ async function wrapVaultKey(
   return sealedVaultKey.combined("base64");
 }
 
-// Best-effort: on Android, requireAuthentication:true items need the user
-// to authenticate even to write them, so this can fail or be cancelled.
+// Best-effort: on Android, requireAuthentication:"biometry" items need the
+// user to authenticate even to write them, so this can fail or be cancelled.
 // It's only a convenience fast path — setup/unlock must still succeed
 // without it, falling back to the password on the next unlock.
 async function seedBiometricFastPath(vaultKeySerialized: string) {

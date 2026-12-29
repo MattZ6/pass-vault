@@ -13,7 +13,10 @@
     }
   },
   "search": {
-    "placeholder": "Buscar"
+    "placeholder": "Buscar",
+    "clear": {
+      "label": "Limpiar búsqueda"
+    }
   },
   "filters": {
     "all": {

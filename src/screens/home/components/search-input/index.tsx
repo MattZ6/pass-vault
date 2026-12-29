@@ -1,0 +1,63 @@
+import { SymbolView } from "expo-symbols";
+import { TextInput, View } from "react-native";
+
+import { IconButton } from "@/components/ui/icon-button";
+
+import { useStyles } from "@/hooks/use-styles";
+
+import { getStyles } from "./styles";
+
+type Props = {
+  value: string;
+  onChangeText: (text: string) => void;
+  placeholder: string;
+  clearAccessibilityLabel: string;
+};
+
+export function SearchInput({
+  value,
+  onChangeText,
+  placeholder,
+  clearAccessibilityLabel,
+}: Props) {
+  const { styles, theme } = useStyles(getStyles);
+
+  function handleClearPress() {
+    onChangeText("");
+  }
+
+  return (
+    <View style={styles.container}>
+      <SymbolView
+        name={{ android: "search" }}
+        tintColor={theme.colors.content.muted}
+        size={18}
+      />
+
+      <TextInput
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor={theme.colors.content.muted}
+        selectionColor={theme.colors.accent.default}
+        cursorColor={theme.colors.accent.default}
+        returnKeyType="search"
+        style={styles.input}
+      />
+
+      {value.length > 0 && (
+        <IconButton
+          size={8}
+          accessibilityLabel={clearAccessibilityLabel}
+          onPress={handleClearPress}
+        >
+          <SymbolView
+            name={{ android: "cancel" }}
+            tintColor={theme.colors.content.muted}
+            size={16}
+          />
+        </IconButton>
+      )}
+    </View>
+  );
+}

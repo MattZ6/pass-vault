@@ -13,7 +13,10 @@
     }
   },
   "search": {
-    "placeholder": "Search"
+    "placeholder": "Search",
+    "clear": {
+      "label": "Clear search"
+    }
   },
   "filters": {
     "all": {

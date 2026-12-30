@@ -15,11 +15,11 @@ export function getStyles(theme: Theme, safeInsets: EdgeInsets) {
       }),
     },
     fixedHeader: {
-      gap: theme.spacing[3],
       paddingTop: theme.spacing[2],
       backgroundColor: theme.colors.surface.base,
     },
     searchInputWrapper: {
+      overflow: "hidden",
       paddingHorizontal: theme.spacing[4],
     },
     stickyChipsOverlay: {

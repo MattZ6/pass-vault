@@ -7,6 +7,7 @@ import type {
 import { Stack } from "expo-router";
 import {
   type ComponentType,
+  type ElementRef,
   type RefAttributes,
   useCallback,
   useEffect,
@@ -17,9 +18,11 @@ import { useTranslation } from "react-i18next";
 import {
   Alert,
   Animated,
+  Keyboard,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  type TextInput,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -121,6 +124,22 @@ export function HomeScreen() {
     setIsSearchFocused(false);
   }, []);
 
+  // Focus alone isn't enough to decide the field is still "in use" once
+  // the keyboard is gone — e.g. the Android back button can dismiss the
+  // keyboard while leaving the input focused, which would otherwise pin
+  // the (empty) search open indefinitely. Blurring it here routes that
+  // case through the same focus state (and the same animated close) as
+  // pressing the keyboard's own search/return button.
+  const searchInputRef = useRef<ElementRef<typeof TextInput>>(null);
+
+  useEffect(() => {
+    const subscription = Keyboard.addListener("keyboardDidHide", () => {
+      searchInputRef.current?.blur();
+    });
+
+    return () => subscription.remove();
+  }, []);
+
   // Plain (non-Reanimated) Animated value fed directly by the scroll
   // offset, no React state involved — the header's translateY is derived
   // straight from it on every frame, so there's nothing to re-render.
@@ -140,6 +159,28 @@ export function HomeScreen() {
     outputRange: [0, -collapseDistance],
     extrapolate: "clamp",
   });
+
+  // Rather than snap the header's style between a static 0 and the
+  // scroll-driven `headerTranslateY` when `isSearchActive` flips — which
+  // reads fine going into the active state (the header eases open with
+  // the same timing it always had) but jumps instantly on the way out,
+  // e.g. right after pressing the keyboard's search/return button blurs
+  // the field — this value eases from 0 to 1 and back, native-driven,
+  // and scales `headerTranslateY` down to 0 as it approaches 1.
+  const searchActiveAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(searchActiveAnim, {
+      toValue: isSearchActive ? 1 : 0,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [isSearchActive, searchActiveAnim]);
+
+  const resolvedHeaderTranslateY = Animated.multiply(
+    headerTranslateY,
+    Animated.subtract(1, searchActiveAnim),
+  );
 
   const listRef = useRef<LegendListRef>(null);
 
@@ -241,15 +282,12 @@ export function HomeScreen() {
         <Animated.View
           style={[
             styles.fixedHeader,
-            {
-              transform: [
-                { translateY: isSearchActive ? 0 : headerTranslateY },
-              ],
-            },
+            { transform: [{ translateY: resolvedHeaderTranslateY }] },
           ]}
         >
           <View style={styles.searchInputWrapper}>
             <SearchInput
+              ref={searchInputRef}
               value={searchQuery}
               onChangeText={setSearchQuery}
               onFocus={handleSearchFocus}

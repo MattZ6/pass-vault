@@ -15,7 +15,7 @@ const variantConfig = {
   development: {
     name: `${appName} (Dev Client)`,
     package: `${packageName}.dev`,
-    primaryColor: "#1458E8",
+    primaryColor: "#1b56e0",
     splash: {
       android: {
         light: {
@@ -45,7 +45,7 @@ const variantConfig = {
         backgroundImagePath:
           "./assets/variants/dev/android-adaptive-icon-background.png",
         monochromeImagePath: "./assets/variants/android-monochrome-icon.png",
-        backgroundColor: "#1458E8",
+        backgroundColor: "#1b56e0",
       },
       ios: {
         light: {
@@ -68,7 +68,7 @@ const variantConfig = {
   preview: {
     name: `${appName} (Preview)`,
     package: `${packageName}.preview`,
-    primaryColor: "#eeeef0",
+    primaryColor: "#121113",
     splash: {
       android: {
         light: {
@@ -95,8 +95,7 @@ const variantConfig = {
       android: {
         foregroundImagePath:
           "./assets/variants/preview/android-adaptive-icon-foreground.png",
-        backgroundImagePath:
-          "./assets/variants/preview/android-adaptive-icon-background.png",
+        backgroundImagePath: undefined,
         monochromeImagePath: "./assets/variants/android-monochrome-icon.png",
         backgroundColor: "#121113",
       },
@@ -125,21 +124,21 @@ const variantConfig = {
     splash: {
       android: {
         light: {
-          imagePath: "./assets/variants/production/splash-light.png",
+          imagePath: "./assets/variants/prod/splash-light.png",
           backgroundColor: "#fdfcfd",
         },
         dark: {
-          imagePath: "./assets/variants/production/splash-dark.png",
+          imagePath: "./assets/variants/prod/splash-dark.png",
           backgroundColor: "#121113",
         },
       },
       ios: {
         light: {
-          imagePath: "./assets/variants/production/splash-light.png",
+          imagePath: "./assets/variants/prod/splash-light.png",
           backgroundColor: "#fdfcfd",
         },
         dark: {
-          imagePath: "./assets/variants/production/splash-dark.png",
+          imagePath: "./assets/variants/prod/splash-dark.png",
           backgroundColor: "#121113",
         },
       },
@@ -147,17 +146,17 @@ const variantConfig = {
     icon: {
       android: {
         foregroundImagePath:
-          "./assets/variants/production/android-adaptive-icon-foreground.png",
+          "./assets/variants/prod/android-adaptive-icon-foreground.png",
         backgroundImagePath: undefined,
         monochromeImagePath: "./assets/variants/android-monochrome-icon.png",
-        backgroundColor: "#121113",
+        backgroundColor: "#6e56cf",
       },
       ios: {
         light: {
-          imagePath: "./assets/variants/production/ios-icon-light.png",
+          imagePath: "./assets/variants/prod/ios-icon-light.png",
         },
         dark: {
-          imagePath: "./assets/variants/production/ios-icon-dark.png",
+          imagePath: "./assets/variants/prod/ios-icon-dark.png",
         },
         tinted: {
           imagePath: "./assets/variants/ios-tinted-icon.png",

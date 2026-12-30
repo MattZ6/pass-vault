@@ -1,7 +1,5 @@
-import {
-  LegendList,
-  type LegendListRenderItemProps,
-} from "@legendapp/list/react-native";
+import { AnimatedLegendList } from "@legendapp/list/reanimated";
+import type { LegendListRenderItemProps } from "@legendapp/list/react-native";
 import { Stack } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,6 +10,7 @@ import {
   type NativeSyntheticEvent,
   View,
 } from "react-native";
+import { LinearTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { SearchBarTextEventData } from "react-native-screens";
 
@@ -29,6 +28,8 @@ import type { MockedCredentialMeta } from "./hooks/use-credentials-filter";
 import { useCredentialsFilter } from "./hooks/use-credentials-filter";
 
 import { getStyles } from "./styles";
+
+const ITEM_LAYOUT_ANIMATION_DURATION_IN_MS = 180;
 
 export function HomeScreen() {
   const { t } = useTranslation("home", { keyPrefix: "meta" });
@@ -153,7 +154,10 @@ export function HomeScreen() {
         </View>
       )}
 
-      <LegendList
+      <AnimatedLegendList<MockedCredentialMeta>
+        itemLayoutAnimation={LinearTransition.duration(
+          ITEM_LAYOUT_ANIMATION_DURATION_IN_MS,
+        )}
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
         fadingEdgeLength={{

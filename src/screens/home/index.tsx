@@ -1,14 +1,11 @@
-import { AnimatedLegendList } from "@legendapp/list/animated";
+import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import type {
-  LegendListProps,
   LegendListRef,
   LegendListRenderItemProps,
 } from "@legendapp/list/react-native";
 import { Stack } from "expo-router";
 import {
-  type ComponentType,
   type ElementRef,
-  type RefAttributes,
   useCallback,
   useEffect,
   useRef,
@@ -26,6 +23,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LinearTransition } from "react-native-reanimated";
 
 import { useTheme } from "@/hooks/use-theme";
 
@@ -44,12 +42,9 @@ import { useCredentialsFilter } from "./hooks/use-credentials-filter";
 
 import { getStyles } from "./styles";
 
-const CredentialsAnimatedList = AnimatedLegendList as unknown as ComponentType<
-  LegendListProps<MockedCredentialMeta> & RefAttributes<LegendListRef>
->;
-
 const SNAP_THRESHOLD_RATIO = 0.5;
 const SNAP_RELEASE_VELOCITY_EPSILON = 0.05;
+const ITEM_LAYOUT_ANIMATION_DURATION_IN_MS = 180;
 
 export function HomeScreen() {
   const { t } = useTranslation("home", { keyPrefix: "meta" });
@@ -249,8 +244,11 @@ export function HomeScreen() {
         </Animated.View>
       )}
 
-      <CredentialsAnimatedList
+      <AnimatedLegendList<MockedCredentialMeta>
         ref={listRef}
+        itemLayoutAnimation={LinearTransition.duration(
+          ITEM_LAYOUT_ANIMATION_DURATION_IN_MS,
+        )}
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
         keyboardShouldPersistTaps="handled"

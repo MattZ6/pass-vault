@@ -313,7 +313,6 @@ export function HomeScreen() {
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
         keyboardShouldPersistTaps="handled"
-        scrollEnabled={!isSearchFocused}
         fadingEdgeLength={{
           start: 8,
           end: 32,

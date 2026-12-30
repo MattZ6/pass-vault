@@ -9,7 +9,6 @@ export default function ModalLayout() {
   return (
     <Stack
       screenOptions={{
-        headerShown: Platform.select({ ios: true, default: false }),
         headerStyle: {
           backgroundColor: Platform.select({
             ios: "transparent",

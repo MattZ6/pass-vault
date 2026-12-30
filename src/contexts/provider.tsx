@@ -1,10 +1,4 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider as NavigationThemeProvider,
-} from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import type { ReactNode } from "react";
 import { StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -14,10 +8,9 @@ import {
   SafeAreaProvider,
 } from "react-native-safe-area-context";
 
-import { useTheme } from "@/hooks/use-theme";
-
 import { ConfirmProvider } from "./confirm";
 import { LanguageProvider } from "./language";
+import { NavigationProvider } from "./navigation";
 import { PreferencesProvider } from "./preferences";
 import { ThemeProvider } from "./theme";
 
@@ -54,23 +47,3 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
-
-type NavigationProviderProps = {
-  children: ReactNode;
-};
-
-function NavigationProvider({ children }: NavigationProviderProps) {
-  const { resolvedThemeOption } = useTheme();
-
-  return (
-    <NavigationThemeProvider
-      value={resolvedThemeOption === "dark" ? DarkTheme : DefaultTheme}
-    >
-      <StatusBar
-        animated
-        style={resolvedThemeOption === "dark" ? "light" : "dark"}
-      />
-      {children}
-    </NavigationThemeProvider>
-  );
-}

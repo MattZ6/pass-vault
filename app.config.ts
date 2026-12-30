@@ -17,26 +17,8 @@ const variantConfig = {
     package: `${packageName}.dev`,
     primaryColor: "#1b56e0",
     splash: {
-      android: {
-        light: {
-          imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1b56e0",
-        },
-        dark: {
-          imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1b56e0",
-        },
-      },
-      ios: {
-        light: {
-          imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1b56e0",
-        },
-        dark: {
-          imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1b56e0",
-        },
-      },
+      imagePath: "./assets/variants/dev/splash.png",
+      backgroundColor: "#1b56e0",
     },
     icon: {
       android: {
@@ -48,15 +30,8 @@ const variantConfig = {
         backgroundColor: "#1b56e0",
       },
       ios: {
-        light: {
-          imagePath: "./assets/variants/dev/ios-icon.png",
-        },
-        dark: {
-          imagePath: "./assets/variants/dev/ios-icon.png",
-        },
-        tinted: {
-          imagePath: "./assets/variants/ios-tinted-icon.png",
-        },
+        imagePath: "./assets/variants/dev/ios-icon.png",
+        tintedImagePath: "./assets/variants/ios-tinted-icon.png",
       },
     },
     locales: {
@@ -70,26 +45,8 @@ const variantConfig = {
     package: `${packageName}.preview`,
     primaryColor: "#121113",
     splash: {
-      android: {
-        light: {
-          imagePath: "./assets/variants/preview/splash-light.png",
-          backgroundColor: "#121113",
-        },
-        dark: {
-          imagePath: "./assets/variants/preview/splash-dark.png",
-          backgroundColor: "#121113",
-        },
-      },
-      ios: {
-        light: {
-          imagePath: "./assets/variants/preview/splash-light.png",
-          backgroundColor: "#121113",
-        },
-        dark: {
-          imagePath: "./assets/variants/preview/splash-dark.png",
-          backgroundColor: "#121113",
-        },
-      },
+      imagePath: "./assets/variants/preview/splash.png",
+      backgroundColor: "#121113",
     },
     icon: {
       android: {
@@ -100,15 +57,8 @@ const variantConfig = {
         backgroundColor: "#121113",
       },
       ios: {
-        light: {
-          imagePath: "./assets/variants/preview/ios-icon-light.png",
-        },
-        dark: {
-          imagePath: "./assets/variants/preview/ios-icon-dark.png",
-        },
-        tinted: {
-          imagePath: "./assets/variants/ios-tinted-icon.png",
-        },
+        imagePath: "./assets/variants/preview/ios-icon.png",
+        tintedImagePath: "./assets/variants/ios-tinted-icon.png",
       },
     },
     locales: {
@@ -122,26 +72,8 @@ const variantConfig = {
     package: packageName,
     primaryColor: "#6e56cf",
     splash: {
-      android: {
-        light: {
-          imagePath: "./assets/variants/prod/splash-light.png",
-          backgroundColor: "#6e56cf",
-        },
-        dark: {
-          imagePath: "./assets/variants/prod/splash-dark.png",
-          backgroundColor: "#6e56cf",
-        },
-      },
-      ios: {
-        light: {
-          imagePath: "./assets/variants/prod/splash-light.png",
-          backgroundColor: "#6e56cf",
-        },
-        dark: {
-          imagePath: "./assets/variants/prod/splash-dark.png",
-          backgroundColor: "#6e56cf",
-        },
-      },
+      imagePath: "./assets/variants/prod/splash.png",
+      backgroundColor: "#6e56cf",
     },
     icon: {
       android: {
@@ -152,15 +84,8 @@ const variantConfig = {
         backgroundColor: "#6e56cf",
       },
       ios: {
-        light: {
-          imagePath: "./assets/variants/prod/ios-icon-light.png",
-        },
-        dark: {
-          imagePath: "./assets/variants/prod/ios-icon-dark.png",
-        },
-        tinted: {
-          imagePath: "./assets/variants/ios-tinted-icon.png",
-        },
+        imagePath: "./assets/variants/prod/ios-icon.png",
+        tintedImagePath: "./assets/variants/ios-tinted-icon.png",
       },
     },
     locales: {
@@ -189,15 +114,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 
   primaryColor: variant.primaryColor,
 
-  icon: variant.icon.ios.dark.imagePath,
+  icon: variant.icon.ios.imagePath,
 
   ios: {
     bundleIdentifier: variant.package,
     supportsTablet: true,
     icon: {
-      light: variant.icon.ios.light.imagePath,
-      dark: variant.icon.ios.dark.imagePath,
-      tinted: variant.icon.ios.tinted.imagePath,
+      light: variant.icon.ios.imagePath,
+      tinted: variant.icon.ios.tintedImagePath,
     },
     infoPlist: {
       CFBundleAllowMixedLocalizations: true,
@@ -243,30 +167,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       "expo-splash-screen",
       {
         android: {
-          image: variant.splash.android.light.imagePath,
-          backgroundColor: variant.splash.android.light.backgroundColor,
+          image: variant.splash.imagePath,
+          backgroundColor: variant.splash.backgroundColor,
           resizeMode: "contain",
           imageWidth: 200,
-          dark: {
-            image: variant.splash.android.dark.imagePath,
-            backgroundColor: variant.splash.android.dark.backgroundColor,
-            resizeMode: "contain",
-            imageWidth: 200,
-          },
         },
         ios: {
-          image: variant.splash.ios.light.imagePath,
-          tabletImage: variant.splash.ios.light.imagePath,
-          backgroundColor: variant.splash.ios.light.backgroundColor,
+          image: variant.splash.imagePath,
+          tabletImage: variant.splash.imagePath,
+          backgroundColor: variant.splash.backgroundColor,
           resizeMode: "contain",
           imageWidth: 200,
-          dark: {
-            image: variant.splash.ios.dark.imagePath,
-            tabletImage: variant.splash.ios.dark.imagePath,
-            backgroundColor: variant.splash.ios.dark.backgroundColor,
-            resizeMode: "contain",
-            imageWidth: 200,
-          },
         },
       },
     ],

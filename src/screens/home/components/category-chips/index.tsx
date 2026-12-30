@@ -92,6 +92,7 @@ export function CategoryChips({
       ref={listRef}
       horizontal
       showsHorizontalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
       fadingEdgeLength={styles.fadingEdgeLength}
       style={styles.scrollView}
       contentContainerStyle={styles.container}

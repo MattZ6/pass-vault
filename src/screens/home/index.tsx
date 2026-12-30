@@ -1,14 +1,33 @@
-import {
-  LegendList,
-  type LegendListRenderItemProps,
+import { AnimatedLegendList } from "@legendapp/list/animated";
+import type {
+  LegendListProps,
+  LegendListRef,
+  LegendListRenderItemProps,
 } from "@legendapp/list/react-native";
 import { Stack } from "expo-router";
-import { useCallback, useEffect } from "react";
+import {
+  type ComponentType,
+  type ElementRef,
+  type RefAttributes,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, View } from "react-native";
+import {
+  Alert,
+  Animated,
+  Keyboard,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type TextInput,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useStyles } from "@/hooks/use-styles";
+import { useTheme } from "@/hooks/use-theme";
 
 import { VaultService } from "@/services/vault/credentials";
 
@@ -25,12 +44,38 @@ import { useCredentialsFilter } from "./hooks/use-credentials-filter";
 
 import { getStyles } from "./styles";
 
+const CredentialsAnimatedList = AnimatedLegendList as unknown as ComponentType<
+  LegendListProps<MockedCredentialMeta> & RefAttributes<LegendListRef>
+>;
+
+const SNAP_THRESHOLD_RATIO = 0.5;
+const SNAP_RELEASE_VELOCITY_EPSILON = 0.05;
+
 export function HomeScreen() {
   const { t } = useTranslation("home", { keyPrefix: "meta" });
   const { t: tSearch } = useTranslation("home", { keyPrefix: "search" });
   const { t: tFilters } = useTranslation("home", { keyPrefix: "filters" });
   const safeInsets = useSafeAreaInsets();
-  const { styles, theme } = useStyles((input) => getStyles(input, safeInsets));
+  const { theme } = useTheme();
+
+  const headerTopInset = theme.spacing[2];
+  const searchRowHeight = theme.size[11];
+  const headerGap = theme.spacing[3];
+  const chipsRowHeight = theme.size[9] + theme.spacing[3] * 2;
+  const collapseDistance = headerTopInset + searchRowHeight + headerGap;
+  const fixedHeaderHeight = collapseDistance + chipsRowHeight;
+
+  const styles = getStyles(theme, safeInsets, {
+    searchRowHeight,
+    headerGap,
+    fixedHeaderHeight,
+  });
+
+  const [listViewportHeight, setListViewportHeight] = useState(0);
+
+  const handleListLayout = useCallback((event: LayoutChangeEvent) => {
+    setListViewportHeight(event.nativeEvent.layout.height);
+  }, []);
 
   const {
     hasCredentials,
@@ -41,6 +86,94 @@ export function HomeScreen() {
     filterOptions,
     filteredCredentialsMeta,
   } = useCredentialsFilter();
+
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const isSearchActive = isSearchFocused;
+
+  const handleSearchFocus = useCallback(() => {
+    setIsSearchFocused(true);
+  }, []);
+
+  const handleSearchBlur = useCallback(() => {
+    setIsSearchFocused(false);
+  }, []);
+
+  const searchInputRef = useRef<ElementRef<typeof TextInput>>(null);
+
+  useEffect(() => {
+    const subscription = Keyboard.addListener("keyboardDidHide", () => {
+      searchInputRef.current?.blur();
+    });
+
+    return () => subscription.remove();
+  }, []);
+
+  const scrollY = useRef(new Animated.Value(0)).current;
+
+  const handleScroll = useRef(
+    Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+      useNativeDriver: true,
+    }),
+  ).current;
+
+  const headerTranslateY = scrollY.interpolate({
+    inputRange: [0, collapseDistance],
+    outputRange: [0, -collapseDistance],
+    extrapolate: "clamp",
+  });
+
+  const searchActiveAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(searchActiveAnim, {
+      toValue: isSearchActive ? 1 : 0,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [isSearchActive, searchActiveAnim]);
+
+  const resolvedHeaderTranslateY = Animated.multiply(
+    headerTranslateY,
+    Animated.subtract(1, searchActiveAnim),
+  );
+
+  const listRef = useRef<LegendListRef>(null);
+
+  const snapHeaderToNearestEdge = useCallback(
+    (offsetY: number) => {
+      if (isSearchActive || offsetY <= 0 || offsetY >= collapseDistance) {
+        return;
+      }
+
+      const target =
+        offsetY > collapseDistance * SNAP_THRESHOLD_RATIO
+          ? collapseDistance
+          : 0;
+
+      listRef.current
+        ?.getNativeScrollRef()
+        ?.scrollTo({ y: target, animated: true });
+    },
+    [collapseDistance, isSearchActive],
+  );
+
+  const handleScrollEndDrag = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const releaseVelocityY = event.nativeEvent.velocity?.y ?? 0;
+
+      if (Math.abs(releaseVelocityY) < SNAP_RELEASE_VELOCITY_EPSILON) {
+        snapHeaderToNearestEdge(event.nativeEvent.contentOffset.y);
+      }
+    },
+    [snapHeaderToNearestEdge],
+  );
+
+  const handleMomentumScrollEnd = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      snapHeaderToNearestEdge(event.nativeEvent.contentOffset.y);
+    },
+    [snapHeaderToNearestEdge],
+  );
 
   const renderItem = ({
     item,
@@ -84,15 +217,23 @@ export function HomeScreen() {
       {/*
         No native collapsing search bar on Android (react-native-screens
         falls back to a Material icon-that-expands pattern here, which
-        didn't read well in this app). A fixed row — search + chips — sits
-        above the list instead, so only the list itself scrolls.
+        didn't read well in this app). A fixed-height header — search +
+        chips — sits above the list and animates with the scroll instead.
       */}
       {hasCredentials && (
-        <View style={styles.fixedHeader}>
+        <Animated.View
+          style={[
+            styles.fixedHeader,
+            { transform: [{ translateY: resolvedHeaderTranslateY }] },
+          ]}
+        >
           <View style={styles.searchInputWrapper}>
             <SearchInput
+              ref={searchInputRef}
               value={searchQuery}
               onChangeText={setSearchQuery}
+              onFocus={handleSearchFocus}
+              onBlur={handleSearchBlur}
               placeholder={tSearch("placeholder")}
               clearAccessibilityLabel={tSearch("clear.label")}
             />
@@ -105,22 +246,38 @@ export function HomeScreen() {
             onAddPress={handleAddCategoryPress}
             addAccessibilityLabel={tFilters("add.label")}
           />
-        </View>
+        </Animated.View>
       )}
 
-      <LegendList
+      <CredentialsAnimatedList
+        ref={listRef}
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
+        keyboardShouldPersistTaps="handled"
         fadingEdgeLength={{
           start: 8,
           end: 32,
         }}
         style={styles.container}
-        contentContainerStyle={styles.scrollContainer}
+        onLayout={handleListLayout}
+        contentContainerStyle={
+          hasCredentials
+            ? [
+                styles.scrollContainerWithHeader,
+                listViewportHeight > 0 && {
+                  minHeight: listViewportHeight + collapseDistance,
+                },
+              ]
+            : styles.scrollContainer
+        }
         data={filteredCredentialsMeta}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
         ItemSeparatorComponent={ItemSeparator}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+        onScrollEndDrag={handleScrollEndDrag}
+        onMomentumScrollEnd={handleMomentumScrollEnd}
         ListEmptyComponent={
           hasCredentials ? <NoResultsState /> : <EmptyState />
         }

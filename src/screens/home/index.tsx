@@ -4,9 +4,15 @@ import type {
   LegendListRenderItemProps,
 } from "@legendapp/list/react-native";
 import { Stack } from "expo-router";
-import { type ComponentType, useCallback, useEffect, useRef } from "react";
+import {
+  type ComponentType,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Animated, View } from "react-native";
+import { Alert, Animated, type LayoutChangeEvent, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/hooks/use-theme";
@@ -56,8 +62,18 @@ export function HomeScreen() {
     searchRowHeight,
     headerGap,
     fixedHeaderHeight,
-    collapseDistance,
   });
+
+  // The header can only fully collapse if the list has at least
+  // `collapseDistance` worth of scrollable range beyond its own viewport —
+  // with few/short credentials that range might not exist at all, so the
+  // list's measured height (its viewport, not its content) plus that
+  // distance is enforced as a `minHeight` on the content below.
+  const [listViewportHeight, setListViewportHeight] = useState(0);
+
+  const handleListLayout = useCallback((event: LayoutChangeEvent) => {
+    setListViewportHeight(event.nativeEvent.layout.height);
+  }, []);
 
   const {
     hasCredentials,
@@ -173,9 +189,15 @@ export function HomeScreen() {
           end: 32,
         }}
         style={styles.container}
+        onLayout={handleListLayout}
         contentContainerStyle={
           hasCredentials
-            ? styles.scrollContainerWithHeader
+            ? [
+                styles.scrollContainerWithHeader,
+                listViewportHeight > 0 && {
+                  minHeight: listViewportHeight + collapseDistance,
+                },
+              ]
             : styles.scrollContainer
         }
         data={filteredCredentialsMeta}

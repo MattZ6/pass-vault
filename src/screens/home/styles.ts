@@ -17,9 +17,6 @@ const NO_HEADER_METRICS: HomeHeaderMetrics = {
 export function getStyles(
   theme: Theme,
   safeInsets: EdgeInsets,
-  // Only used by the Android screen, for its absolutely positioned fixed
-  // header — iOS keeps the chips row in the list's own header instead
-  // (see index.ios.tsx) and never reads these style keys.
   header: HomeHeaderMetrics = NO_HEADER_METRICS,
 ) {
   return StyleSheet.create({
@@ -33,12 +30,6 @@ export function getStyles(
         default: theme.spacing[4] + safeInsets.bottom,
       }),
     },
-    // Android only: the fixed header (search + chips) is positioned
-    // absolutely on top of the list, so the list needs its own height
-    // reserved as top padding instead of relying on normal flex flow.
-    // A `minHeight` is added on top of this at the call site (where the
-    // list's own viewport height is known) to guarantee enough scrollable
-    // range for the header to collapse even with few/short credentials.
     scrollContainerWithHeader: {
       paddingTop: header.fixedHeaderHeight,
       paddingBottom: theme.spacing[4] + safeInsets.bottom,

@@ -92,9 +92,6 @@ export function CategoryChips({
       ref={listRef}
       horizontal
       showsHorizontalScrollIndicator={false}
-      // The search input is often still focused when a chip is tapped
-      // (the header stays open while it's in use) — without this, the
-      // first tap just blurs the field instead of also reaching the chip.
       keyboardShouldPersistTaps="handled"
       fadingEdgeLength={styles.fadingEdgeLength}
       style={styles.scrollView}

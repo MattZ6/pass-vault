@@ -1,18 +1,27 @@
 import { AnimatedLegendList } from "@legendapp/list/animated";
 import type {
   LegendListProps,
+  LegendListRef,
   LegendListRenderItemProps,
 } from "@legendapp/list/react-native";
 import { Stack } from "expo-router";
 import {
   type ComponentType,
+  type RefAttributes,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Animated, type LayoutChangeEvent, View } from "react-native";
+import {
+  Alert,
+  Animated,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/hooks/use-theme";
@@ -36,8 +45,19 @@ import { getStyles } from "./styles";
 // which loses `LegendList`'s own generic typing over its function-component
 // type — cast it back to the real props shape for this list's item type.
 const CredentialsAnimatedList = AnimatedLegendList as unknown as ComponentType<
-  LegendListProps<MockedCredentialMeta>
+  LegendListProps<MockedCredentialMeta> & RefAttributes<LegendListRef>
 >;
+
+// Once the finger lifts (or a fling settles) with the header only
+// partway collapsed, it snaps fully open or fully closed instead of
+// resting at whatever point the scroll happened to stop. Past this
+// fraction of collapseDistance it snaps closed, otherwise open.
+const SNAP_THRESHOLD_RATIO = 0.5;
+// A drag release with more residual velocity than this (px/ms) is about
+// to fling into its own momentum phase — let that play out and decide
+// once it actually settles (onMomentumScrollEnd) instead of snapping
+// mid-fling and fighting the native deceleration.
+const SNAP_RELEASE_VELOCITY_EPSILON = 0.05;
 
 export function HomeScreen() {
   const { t } = useTranslation("home", { keyPrefix: "meta" });
@@ -87,11 +107,10 @@ export function HomeScreen() {
 
   // Plain (non-Reanimated) Animated value fed directly by the scroll
   // offset, no React state involved — the header's translateY is derived
-  // straight from it on every frame, so there's nothing to re-render and
-  // nothing to toggle yet (the "let go and it sticks/snaps back" behavior
-  // is a separate follow-up, not built here). Native driver so the
-  // transform updates on the UI thread in lockstep with the scroll
-  // itself — the JS-driven version visibly lagged a few pixels behind.
+  // straight from it on every frame, so there's nothing to re-render.
+  // Native driver so the transform updates on the UI thread in lockstep
+  // with the scroll itself — the JS-driven version visibly lagged a few
+  // pixels behind.
   const scrollY = useRef(new Animated.Value(0)).current;
 
   const handleScroll = useRef(
@@ -105,6 +124,50 @@ export function HomeScreen() {
     outputRange: [0, -collapseDistance],
     extrapolate: "clamp",
   });
+
+  const listRef = useRef<LegendListRef>(null);
+
+  // Settles the header (and, since it's the same scroll position, the
+  // list underneath it) fully open or fully closed whenever a release or
+  // a fling comes to rest partway through the collapse zone — nothing to
+  // do if it's already resting at or past either end.
+  const snapHeaderToNearestEdge = useCallback(
+    (offsetY: number) => {
+      if (offsetY <= 0 || offsetY >= collapseDistance) {
+        return;
+      }
+
+      const target =
+        offsetY > collapseDistance * SNAP_THRESHOLD_RATIO
+          ? collapseDistance
+          : 0;
+
+      listRef.current
+        ?.getNativeScrollRef()
+        ?.scrollTo({ y: target, animated: true });
+    },
+    [collapseDistance],
+  );
+
+  const handleScrollEndDrag = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const releaseVelocityY = event.nativeEvent.velocity?.y ?? 0;
+
+      // A fast enough release keeps scrolling under its own momentum —
+      // let that play out and decide once it actually stops instead.
+      if (Math.abs(releaseVelocityY) < SNAP_RELEASE_VELOCITY_EPSILON) {
+        snapHeaderToNearestEdge(event.nativeEvent.contentOffset.y);
+      }
+    },
+    [snapHeaderToNearestEdge],
+  );
+
+  const handleMomentumScrollEnd = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      snapHeaderToNearestEdge(event.nativeEvent.contentOffset.y);
+    },
+    [snapHeaderToNearestEdge],
+  );
 
   const renderItem = ({
     item,
@@ -153,7 +216,8 @@ export function HomeScreen() {
         that same height as top padding, and the header's translateY is
         driven 1:1 by the scroll offset (clamped to collapseDistance) so the
         chips row ends up pinned flush at the top once the search row has
-        scrolled fully behind it.
+        scrolled fully behind it. On release (or once a fling settles), it
+        snaps fully open or closed instead of resting mid-collapse.
       */}
       {hasCredentials && (
         <Animated.View
@@ -182,6 +246,7 @@ export function HomeScreen() {
       )}
 
       <CredentialsAnimatedList
+        ref={listRef}
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
         fadingEdgeLength={{
@@ -206,6 +271,8 @@ export function HomeScreen() {
         ItemSeparatorComponent={ItemSeparator}
         onScroll={handleScroll}
         scrollEventThrottle={16}
+        onScrollEndDrag={handleScrollEndDrag}
+        onMomentumScrollEnd={handleMomentumScrollEnd}
         ListEmptyComponent={
           hasCredentials ? <NoResultsState /> : <EmptyState />
         }

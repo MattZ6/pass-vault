@@ -20,21 +20,21 @@ const variantConfig = {
       android: {
         light: {
           imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1458E8",
+          backgroundColor: "#1b56e0",
         },
         dark: {
           imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1458E8",
+          backgroundColor: "#1b56e0",
         },
       },
       ios: {
         light: {
           imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1458E8",
+          backgroundColor: "#1b56e0",
         },
         dark: {
           imagePath: "./assets/variants/dev/splash.png",
-          backgroundColor: "#1458E8",
+          backgroundColor: "#1b56e0",
         },
       },
     },
@@ -73,7 +73,7 @@ const variantConfig = {
       android: {
         light: {
           imagePath: "./assets/variants/preview/splash-light.png",
-          backgroundColor: "#fdfcfd",
+          backgroundColor: "#121113",
         },
         dark: {
           imagePath: "./assets/variants/preview/splash-dark.png",
@@ -83,7 +83,7 @@ const variantConfig = {
       ios: {
         light: {
           imagePath: "./assets/variants/preview/splash-light.png",
-          backgroundColor: "#fdfcfd",
+          backgroundColor: "#121113",
         },
         dark: {
           imagePath: "./assets/variants/preview/splash-dark.png",
@@ -125,21 +125,21 @@ const variantConfig = {
       android: {
         light: {
           imagePath: "./assets/variants/prod/splash-light.png",
-          backgroundColor: "#fdfcfd",
+          backgroundColor: "#6e56cf",
         },
         dark: {
           imagePath: "./assets/variants/prod/splash-dark.png",
-          backgroundColor: "#121113",
+          backgroundColor: "#6e56cf",
         },
       },
       ios: {
         light: {
           imagePath: "./assets/variants/prod/splash-light.png",
-          backgroundColor: "#fdfcfd",
+          backgroundColor: "#6e56cf",
         },
         dark: {
           imagePath: "./assets/variants/prod/splash-dark.png",
-          backgroundColor: "#121113",
+          backgroundColor: "#6e56cf",
         },
       },
     },

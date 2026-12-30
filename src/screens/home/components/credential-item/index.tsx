@@ -27,20 +27,13 @@ export function CredentialItem({ credential }: Props) {
       <Button unstable_pressDelay={100}>
         <Section.Item.Root style={styles.button}>
           <Section.Item.Leading style={styles.iconContainer}>
-            <Text
-              weight="medium"
-              typography="subtitle"
-              style={styles.initials}
-            >
+            <Text weight="medium" typography="subtitle" style={styles.initials}>
               {credential.provider[0].toUpperCase()}
             </Text>
           </Section.Item.Leading>
 
           <Section.Item.Content>
-            <Section.Item.Content.Title
-              weight="semiBold"
-              style={styles.title}
-            >
+            <Section.Item.Content.Title weight="semiBold" style={styles.title}>
               {credential.provider}
             </Section.Item.Content.Title>
             <Section.Item.Content.Description style={styles.description}>

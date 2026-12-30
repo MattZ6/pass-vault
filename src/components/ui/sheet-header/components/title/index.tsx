@@ -10,9 +10,8 @@ export function SheetHeaderTitle(props: SheetHeaderTitleProps) {
   return (
     <Stack.Screen.Title
       style={{
-        fontFamily: theme.fontFamily.medium,
-        fontSize: theme.typography.subtitle.fontSize,
-        color: theme.colors.content.base.toString(),
+        fontFamily: theme.fontFamily.semiBold,
+        color: theme.colors.content.base,
       }}
       {...props}
     />

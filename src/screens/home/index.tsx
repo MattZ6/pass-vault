@@ -178,7 +178,7 @@ export function HomeScreen() {
   const renderItem = ({
     item,
   }: LegendListRenderItemProps<MockedCredentialMeta>) => {
-    return <CredentialItem credential={item} />;
+    return <CredentialItem key={item.id} credential={item} />;
   };
 
   const handleAddCategoryPress = useCallback(() => {

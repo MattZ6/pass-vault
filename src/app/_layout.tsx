@@ -67,7 +67,10 @@ function RootStack() {
           }),
           sheetAllowedDetents: [1],
           contentStyle: {
-            backgroundColor: theme.colors.surface.elevated,
+            backgroundColor: Platform.select({
+              ios: theme.colors.surface.elevated,
+              default: theme.colors.surface.base,
+            }),
           },
         }}
       />

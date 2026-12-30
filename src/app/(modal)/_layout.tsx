@@ -17,7 +17,10 @@ export default function ModalLayout() {
           }),
         },
         contentStyle: {
-          backgroundColor: theme.colors.surface.elevated,
+          backgroundColor: Platform.select({
+            ios: theme.colors.surface.elevated,
+            default: theme.colors.surface.base,
+          }),
         },
       }}
     />

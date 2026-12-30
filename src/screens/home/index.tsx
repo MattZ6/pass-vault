@@ -106,9 +106,11 @@ export function HomeScreen() {
   } = useCredentialsFilter();
 
   // Plain (non-Reanimated) Animated value fed directly by the scroll
-  // offset, no React state involved. Native driver so updates happen on
-  // the UI thread in lockstep with the scroll itself — the JS-driven
-  // version visibly lagged a few pixels behind.
+  // offset, no React state involved — the header's translateY is derived
+  // straight from it on every frame, so there's nothing to re-render.
+  // Native driver so the transform updates on the UI thread in lockstep
+  // with the scroll itself — the JS-driven version visibly lagged a few
+  // pixels behind.
   const scrollY = useRef(new Animated.Value(0)).current;
 
   const handleScroll = useRef(
@@ -117,60 +119,32 @@ export function HomeScreen() {
     }),
   ).current;
 
-  // `diffClamp` tracks the *delta* of scrollY, clamped to [0,
-  // collapseDistance], instead of its absolute position — so scrolling
-  // down by a bit hides the header and scrolling back up by a bit reveals
-  // it again by the same amount, no matter how far into the list you
-  // are, rather than only reacting near the very top. Still a native
-  // driver-compatible node, so this stays off the JS thread too.
-  const headerCollapse = useRef(
-    Animated.diffClamp(scrollY, 0, collapseDistance),
-  ).current;
-
-  const headerTranslateY = headerCollapse.interpolate({
+  const headerTranslateY = scrollY.interpolate({
     inputRange: [0, collapseDistance],
     outputRange: [0, -collapseDistance],
     extrapolate: "clamp",
   });
 
-  // `diffClamp`'s own running value isn't otherwise readable — mirrored
-  // into a ref (via a listener, since it's fed by a native-driven value)
-  // purely so the release snap below knows which edge is closer.
-  const headerCollapseRef = useRef(0);
-
-  useEffect(() => {
-    const id = headerCollapse.addListener(({ value }) => {
-      headerCollapseRef.current = value;
-    });
-
-    return () => headerCollapse.removeListener(id);
-  }, [headerCollapse]);
-
   const listRef = useRef<LegendListRef>(null);
 
-  // Settles the header fully open or fully closed whenever a release or a
-  // fling comes to rest partway through the collapse zone, instead of
-  // resting wherever the finger happened to let go. Since the header's
-  // position is just scrollY's delta, not an absolute offset, "settling"
-  // it means scrolling the list by the remaining delta to the target edge
-  // — which also visibly moves the list underneath, in the same gesture.
+  // Settles the header (and, since it's the same scroll position, the
+  // list underneath it) fully open or fully closed whenever a release or
+  // a fling comes to rest partway through the collapse zone — nothing to
+  // do if it's already resting at or past either end.
   const snapHeaderToNearestEdge = useCallback(
-    (currentOffsetY: number) => {
-      const currentCollapse = headerCollapseRef.current;
-
-      if (currentCollapse <= 0 || currentCollapse >= collapseDistance) {
+    (offsetY: number) => {
+      if (offsetY <= 0 || offsetY >= collapseDistance) {
         return;
       }
 
       const target =
-        currentCollapse > collapseDistance * SNAP_THRESHOLD_RATIO
+        offsetY > collapseDistance * SNAP_THRESHOLD_RATIO
           ? collapseDistance
           : 0;
 
-      listRef.current?.getNativeScrollRef()?.scrollTo({
-        y: currentOffsetY + (target - currentCollapse),
-        animated: true,
-      });
+      listRef.current
+        ?.getNativeScrollRef()
+        ?.scrollTo({ y: target, animated: true });
     },
     [collapseDistance],
   );
@@ -239,13 +213,11 @@ export function HomeScreen() {
         falls back to a Material icon-that-expands pattern here, which
         didn't read well in this app). Both rows get a fixed height and sit
         in an absolutely positioned header above the list; the list reserves
-        that same height as top padding, and the header's translateY tracks
-        the scroll delta (not its absolute position), clamped to
-        collapseDistance — scrolling down by that much hides it and the
-        chips row ends up pinned flush at the top, scrolling back up by
-        that much reveals it again, regardless of how far into the list
-        you are. On release (or once a fling settles), it snaps fully open
-        or closed instead of resting mid-collapse.
+        that same height as top padding, and the header's translateY is
+        driven 1:1 by the scroll offset (clamped to collapseDistance) so the
+        chips row ends up pinned flush at the top once the search row has
+        scrolled fully behind it. On release (or once a fling settles), it
+        snaps fully open or closed instead of resting mid-collapse.
       */}
       {hasCredentials && (
         <Animated.View

@@ -105,6 +105,22 @@ export function HomeScreen() {
     filteredCredentialsMeta,
   } = useCredentialsFilter();
 
+  // The header never hides while the search is actively in use — either
+  // the field is focused (mid-typing) or there's a query already applied
+  // (browsing its filtered results). Focus alone wouldn't cover the
+  // second case once the keyboard is dismissed; content alone wouldn't
+  // keep it open while the field is focused but still empty.
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const isSearchActive = isSearchFocused || searchQuery.length > 0;
+
+  const handleSearchFocus = useCallback(() => {
+    setIsSearchFocused(true);
+  }, []);
+
+  const handleSearchBlur = useCallback(() => {
+    setIsSearchFocused(false);
+  }, []);
+
   // Plain (non-Reanimated) Animated value fed directly by the scroll
   // offset, no React state involved — the header's translateY is derived
   // straight from it on every frame, so there's nothing to re-render.
@@ -130,10 +146,12 @@ export function HomeScreen() {
   // Settles the header (and, since it's the same scroll position, the
   // list underneath it) fully open or fully closed whenever a release or
   // a fling comes to rest partway through the collapse zone — nothing to
-  // do if it's already resting at or past either end.
+  // do if it's already resting at or past either end, or if the search
+  // is active (the header is held open by `isSearchActive` instead, so
+  // there's nothing to settle).
   const snapHeaderToNearestEdge = useCallback(
     (offsetY: number) => {
-      if (offsetY <= 0 || offsetY >= collapseDistance) {
+      if (isSearchActive || offsetY <= 0 || offsetY >= collapseDistance) {
         return;
       }
 
@@ -146,7 +164,7 @@ export function HomeScreen() {
         ?.getNativeScrollRef()
         ?.scrollTo({ y: target, animated: true });
     },
-    [collapseDistance],
+    [collapseDistance, isSearchActive],
   );
 
   const handleScrollEndDrag = useCallback(
@@ -223,13 +241,19 @@ export function HomeScreen() {
         <Animated.View
           style={[
             styles.fixedHeader,
-            { transform: [{ translateY: headerTranslateY }] },
+            {
+              transform: [
+                { translateY: isSearchActive ? 0 : headerTranslateY },
+              ],
+            },
           ]}
         >
           <View style={styles.searchInputWrapper}>
             <SearchInput
               value={searchQuery}
               onChangeText={setSearchQuery}
+              onFocus={handleSearchFocus}
+              onBlur={handleSearchBlur}
               placeholder={tSearch("placeholder")}
               clearAccessibilityLabel={tSearch("clear.label")}
             />

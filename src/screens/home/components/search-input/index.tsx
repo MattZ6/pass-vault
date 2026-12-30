@@ -12,6 +12,8 @@ type Props = {
   onChangeText: (text: string) => void;
   placeholder: string;
   clearAccessibilityLabel: string;
+  onFocus?: () => void;
+  onBlur?: () => void;
 };
 
 export function SearchInput({
@@ -19,6 +21,8 @@ export function SearchInput({
   onChangeText,
   placeholder,
   clearAccessibilityLabel,
+  onFocus,
+  onBlur,
 }: Props) {
   const { styles, theme } = useStyles(getStyles);
 
@@ -37,6 +41,8 @@ export function SearchInput({
       <TextInput
         value={value}
         onChangeText={onChangeText}
+        onFocus={onFocus}
+        onBlur={onBlur}
         placeholder={placeholder}
         placeholderTextColor={theme.colors.content.muted}
         selectionColor={theme.colors.accent.default}

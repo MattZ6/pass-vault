@@ -22,6 +22,7 @@ import {
   type TextInput,
   View,
 } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearTransition } from "react-native-reanimated";
 
@@ -209,78 +210,84 @@ export function HomeScreen() {
 
       <ToolbarActions />
 
-      {/*
-        No native collapsing search bar on Android (react-native-screens
-        falls back to a Material icon-that-expands pattern here, which
-        didn't read well in this app). A fixed-height header — search +
-        chips — sits above the list and animates with the scroll instead.
-      */}
-      {hasCredentials && (
-        <Animated.View
-          style={[
-            styles.fixedHeader,
-            { transform: [{ translateY: resolvedHeaderTranslateY }] },
-          ]}
-        >
-          <View style={styles.searchInputWrapper}>
-            <SearchInput
-              ref={searchInputRef}
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              onFocus={handleSearchFocus}
-              onBlur={handleSearchBlur}
-              placeholder={tSearch("placeholder")}
-              clearAccessibilityLabel={tSearch("clear.label")}
-            />
-          </View>
-
-          <CategoryChips
-            options={filterOptions}
-            selectedId={selectedFilterId}
-            onSelect={setSelectedFilterId}
-            onAddPress={handleAddCategoryPress}
-            addAccessibilityLabel={tFilters("add.label")}
-          />
-        </Animated.View>
-      )}
-
-      <AnimatedLegendList<MockedCredentialMeta>
-        ref={listRef}
-        itemLayoutAnimation={LinearTransition.duration(
-          ITEM_LAYOUT_ANIMATION_DURATION_IN_MS,
-        )}
-        contentInsetAdjustmentBehavior="automatic"
-        automaticallyAdjustsScrollIndicatorInsets
-        keyboardShouldPersistTaps="handled"
-        fadingEdgeLength={{
-          start: 8,
-          end: 32,
-        }}
+      <KeyboardAvoidingView
         style={styles.container}
-        onLayout={handleListLayout}
-        contentContainerStyle={
-          hasCredentials
-            ? [
-                styles.scrollContainerWithHeader,
-                listViewportHeight > 0 && {
-                  minHeight: listViewportHeight + collapseDistance,
-                },
-              ]
-            : styles.scrollContainer
-        }
-        data={filteredCredentialsMeta}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        ItemSeparatorComponent={ItemSeparator}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
-        onScrollEndDrag={handleScrollEndDrag}
-        onMomentumScrollEnd={handleMomentumScrollEnd}
-        ListEmptyComponent={
-          hasCredentials ? <NoResultsState /> : <EmptyState />
-        }
-        recycleItems
-      />
+        behavior="padding"
+        automaticOffset
+      >
+        {/*
+          No native collapsing search bar on Android (react-native-screens
+          falls back to a Material icon-that-expands pattern here, which
+          didn't read well in this app). A fixed-height header — search +
+          chips — sits above the list and animates with the scroll instead.
+        */}
+        {hasCredentials && (
+          <Animated.View
+            style={[
+              styles.fixedHeader,
+              { transform: [{ translateY: resolvedHeaderTranslateY }] },
+            ]}
+          >
+            <View style={styles.searchInputWrapper}>
+              <SearchInput
+                ref={searchInputRef}
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                onFocus={handleSearchFocus}
+                onBlur={handleSearchBlur}
+                placeholder={tSearch("placeholder")}
+                clearAccessibilityLabel={tSearch("clear.label")}
+              />
+            </View>
+
+            <CategoryChips
+              options={filterOptions}
+              selectedId={selectedFilterId}
+              onSelect={setSelectedFilterId}
+              onAddPress={handleAddCategoryPress}
+              addAccessibilityLabel={tFilters("add.label")}
+            />
+          </Animated.View>
+        )}
+
+        <AnimatedLegendList<MockedCredentialMeta>
+          ref={listRef}
+          itemLayoutAnimation={LinearTransition.duration(
+            ITEM_LAYOUT_ANIMATION_DURATION_IN_MS,
+          )}
+          contentInsetAdjustmentBehavior="automatic"
+          automaticallyAdjustsScrollIndicatorInsets
+          keyboardShouldPersistTaps="handled"
+          fadingEdgeLength={{
+            start: 8,
+            end: 32,
+          }}
+          style={styles.container}
+          onLayout={handleListLayout}
+          contentContainerStyle={
+            hasCredentials
+              ? [
+                  styles.scrollContainerWithHeader,
+                  listViewportHeight > 0 && {
+                    minHeight: listViewportHeight + collapseDistance,
+                  },
+                ]
+              : styles.scrollContainer
+          }
+          data={filteredCredentialsMeta}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id}
+          ItemSeparatorComponent={ItemSeparator}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
+          onScrollEndDrag={handleScrollEndDrag}
+          onMomentumScrollEnd={handleMomentumScrollEnd}
+          ListEmptyComponent={
+            hasCredentials ? <NoResultsState /> : <EmptyState />
+          }
+          recycleItems
+        />
+      </KeyboardAvoidingView>
     </>
   );
 }

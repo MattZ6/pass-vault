@@ -2,7 +2,26 @@ import { Platform, StyleSheet } from "react-native";
 import type { EdgeInsets } from "react-native-safe-area-context";
 import type { Theme } from "@/styles/themes/types";
 
-export function getStyles(theme: Theme, safeInsets: EdgeInsets) {
+export type HomeHeaderMetrics = {
+  searchRowHeight: number;
+  headerGap: number;
+  fixedHeaderHeight: number;
+};
+
+const NO_HEADER_METRICS: HomeHeaderMetrics = {
+  searchRowHeight: 0,
+  headerGap: 0,
+  fixedHeaderHeight: 0,
+};
+
+export function getStyles(
+  theme: Theme,
+  safeInsets: EdgeInsets,
+  // Only used by the Android screen, for its absolutely positioned fixed
+  // header — iOS keeps the chips row in the list's own header instead
+  // (see index.ios.tsx) and never reads these style keys.
+  header: HomeHeaderMetrics = NO_HEADER_METRICS,
+) {
   return StyleSheet.create({
     container: {
       flex: 1,
@@ -14,12 +33,25 @@ export function getStyles(theme: Theme, safeInsets: EdgeInsets) {
         default: theme.spacing[4] + safeInsets.bottom,
       }),
     },
+    // Android only: the fixed header (search + chips) is positioned
+    // absolutely on top of the list, so the list needs its own height
+    // reserved as top padding instead of relying on normal flex flow.
+    scrollContainerWithHeader: {
+      paddingTop: header.fixedHeaderHeight,
+      paddingBottom: theme.spacing[4] + safeInsets.bottom,
+    },
     fixedHeader: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      zIndex: 1,
       paddingTop: theme.spacing[2],
       backgroundColor: theme.colors.surface.base,
     },
     searchInputWrapper: {
-      overflow: "hidden",
+      height: header.searchRowHeight,
+      marginBottom: header.headerGap,
       paddingHorizontal: theme.spacing[4],
     },
     stickyChipsOverlay: {

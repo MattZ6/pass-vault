@@ -3,19 +3,12 @@ import {
   type LegendListRenderItemProps,
 } from "@legendapp/list/react-native";
 import { Stack } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Alert,
-  Animated,
-  type LayoutChangeEvent,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  View,
-} from "react-native";
+import { Alert, Animated, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useStyles } from "@/hooks/use-styles";
+import { useTheme } from "@/hooks/use-theme";
 
 import { VaultService } from "@/services/vault/credentials";
 
@@ -32,19 +25,30 @@ import { useCredentialsFilter } from "./hooks/use-credentials-filter";
 
 import { getStyles } from "./styles";
 
-// A scroll shorter than this, in either direction, doesn't toggle the
-// search row — only once the accumulated scroll since the last direction
-// change crosses it does the row hide (scrolling down) or come back
-// (scrolling up). Not a final decision from the user, kept easy to tune.
-const SCROLL_DIRECTION_THRESHOLD = 24;
-const SEARCH_COLLAPSE_DURATION = 220;
-
 export function HomeScreen() {
   const { t } = useTranslation("home", { keyPrefix: "meta" });
   const { t: tSearch } = useTranslation("home", { keyPrefix: "search" });
   const { t: tFilters } = useTranslation("home", { keyPrefix: "filters" });
   const safeInsets = useSafeAreaInsets();
-  const { styles, theme } = useStyles((input) => getStyles(input, safeInsets));
+  const { theme } = useTheme();
+
+  // Both rows get an explicit, fixed height (not padding-derived) so the
+  // collapsing math below is exact: everything above the chips row —
+  // the header's own top inset, the search row and the gap after it —
+  // is exactly how far the header container needs to translate up for
+  // the chips row to land flush at the top of the screen.
+  const headerTopInset = theme.spacing[2];
+  const searchRowHeight = theme.size[11];
+  const headerGap = theme.spacing[3];
+  const chipsRowHeight = theme.size[9] + theme.spacing[3] * 2;
+  const collapseDistance = headerTopInset + searchRowHeight + headerGap;
+  const fixedHeaderHeight = collapseDistance + chipsRowHeight;
+
+  const styles = getStyles(theme, safeInsets, {
+    searchRowHeight,
+    headerGap,
+    fixedHeaderHeight,
+  });
 
   const {
     hasCredentials,
@@ -56,35 +60,24 @@ export function HomeScreen() {
     filteredCredentialsMeta,
   } = useCredentialsFilter();
 
-  // The search row sits in a fixed header above the list (see below), so
-  // hiding/showing it on scroll is just an animated height/opacity toggle
-  // here — the chips row next to it is never touched and stays visible.
-  const [searchHeight, setSearchHeight] = useState(0);
-  const [isSearchHidden, setIsSearchHidden] = useState(false);
+  // Plain (non-Reanimated) Animated value fed directly by the scroll
+  // offset, no React state involved — the header's translateY is derived
+  // straight from it on every frame, so there's nothing to re-render and
+  // nothing to toggle yet (the "let go and it sticks/snaps back" behavior
+  // is a separate follow-up, not built here).
+  const scrollY = useRef(new Animated.Value(0)).current;
 
-  const isSearchHiddenRef = useRef(false);
-  const searchQueryRef = useRef(searchQuery);
-  const lastScrollYRef = useRef(0);
-  const scrollAccumRef = useRef(0);
-
-  const searchCollapseAnim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    searchQueryRef.current = searchQuery;
-
-    if (searchQuery.length > 0 && isSearchHiddenRef.current) {
-      isSearchHiddenRef.current = false;
-      setIsSearchHidden(false);
-    }
-  }, [searchQuery]);
-
-  useEffect(() => {
-    Animated.timing(searchCollapseAnim, {
-      toValue: isSearchHidden ? 1 : 0,
-      duration: SEARCH_COLLAPSE_DURATION,
+  const handleScroll = useRef(
+    Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
       useNativeDriver: false,
-    }).start();
-  }, [isSearchHidden, searchCollapseAnim]);
+    }),
+  ).current;
+
+  const headerTranslateY = scrollY.interpolate({
+    inputRange: [0, collapseDistance],
+    outputRange: [0, -collapseDistance],
+    extrapolate: "clamp",
+  });
 
   const renderItem = ({
     item,
@@ -96,60 +89,6 @@ export function HomeScreen() {
     // No screen exists for creating a category yet, so this is a no-op for
     // now — only the haptic feedback in CategoryChips runs on press.
   }, []);
-
-  const handleSearchLayout = useCallback((event: LayoutChangeEvent) => {
-    setSearchHeight(event.nativeEvent.layout.height);
-  }, []);
-
-  const handleScroll = useCallback(
-    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const y = event.nativeEvent.contentOffset.y;
-      const delta = y - lastScrollYRef.current;
-      lastScrollYRef.current = y;
-
-      // Near the top, always show the search row regardless of direction.
-      if (y <= SCROLL_DIRECTION_THRESHOLD) {
-        scrollAccumRef.current = 0;
-
-        if (isSearchHiddenRef.current) {
-          isSearchHiddenRef.current = false;
-          setIsSearchHidden(false);
-        }
-
-        return;
-      }
-
-      if (delta === 0) {
-        return;
-      }
-
-      const continuesDirection =
-        (delta > 0 && scrollAccumRef.current > 0) ||
-        (delta < 0 && scrollAccumRef.current < 0);
-
-      scrollAccumRef.current = continuesDirection
-        ? scrollAccumRef.current + delta
-        : delta;
-
-      if (
-        !isSearchHiddenRef.current &&
-        searchQueryRef.current.length === 0 &&
-        scrollAccumRef.current > SCROLL_DIRECTION_THRESHOLD
-      ) {
-        isSearchHiddenRef.current = true;
-        setIsSearchHidden(true);
-        scrollAccumRef.current = 0;
-      } else if (
-        isSearchHiddenRef.current &&
-        scrollAccumRef.current < -SCROLL_DIRECTION_THRESHOLD
-      ) {
-        isSearchHiddenRef.current = false;
-        setIsSearchHidden(false);
-        scrollAccumRef.current = 0;
-      }
-    },
-    [],
-  );
 
   useEffect(() => {
     VaultService.loadCredentialsIntoStore().catch((error) => {
@@ -182,38 +121,28 @@ export function HomeScreen() {
       {/*
         No native collapsing search bar on Android (react-native-screens
         falls back to a Material icon-that-expands pattern here, which
-        didn't read well in this app). A fixed row — search + chips — sits
-        above the list instead, so only the list itself scrolls.
+        didn't read well in this app). Both rows get a fixed height and sit
+        in an absolutely positioned header above the list; the list reserves
+        that same height as top padding, and the header's translateY is
+        driven 1:1 by the scroll offset (clamped to collapseDistance) so the
+        chips row ends up pinned flush at the top once the search row has
+        scrolled fully behind it.
       */}
       {hasCredentials && (
-        <View style={styles.fixedHeader}>
-          <Animated.View
-            onLayout={handleSearchLayout}
-            style={[
-              styles.searchInputWrapper,
-              searchHeight > 0 && {
-                height: searchCollapseAnim.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [searchHeight, 0],
-                }),
-                marginBottom: searchCollapseAnim.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [theme.spacing[3], 0],
-                }),
-                opacity: searchCollapseAnim.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [1, 0],
-                }),
-              },
-            ]}
-          >
+        <Animated.View
+          style={[
+            styles.fixedHeader,
+            { transform: [{ translateY: headerTranslateY }] },
+          ]}
+        >
+          <View style={styles.searchInputWrapper}>
             <SearchInput
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholder={tSearch("placeholder")}
               clearAccessibilityLabel={tSearch("clear.label")}
             />
-          </Animated.View>
+          </View>
 
           <CategoryChips
             options={filterOptions}
@@ -222,7 +151,7 @@ export function HomeScreen() {
             onAddPress={handleAddCategoryPress}
             addAccessibilityLabel={tFilters("add.label")}
           />
-        </View>
+        </Animated.View>
       )}
 
       <LegendList
@@ -233,7 +162,11 @@ export function HomeScreen() {
           end: 32,
         }}
         style={styles.container}
-        contentContainerStyle={styles.scrollContainer}
+        contentContainerStyle={
+          hasCredentials
+            ? styles.scrollContainerWithHeader
+            : styles.scrollContainer
+        }
         data={filteredCredentialsMeta}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}

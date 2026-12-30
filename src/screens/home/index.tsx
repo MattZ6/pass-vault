@@ -217,7 +217,7 @@ export function HomeScreen() {
 
       <KeyboardAvoidingView
         style={styles.container}
-        behavior="height"
+        behavior="padding"
         automaticOffset
       >
         {/*

@@ -215,7 +215,11 @@ export function HomeScreen() {
 
       <ToolbarActions />
 
-      <KeyboardAvoidingView style={styles.container} behavior="height">
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior="height"
+        automaticOffset
+      >
         {/*
           No native collapsing search bar on Android (react-native-screens
           falls back to a Material icon-that-expands pattern here, which

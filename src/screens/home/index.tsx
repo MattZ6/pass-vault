@@ -108,13 +108,14 @@ export function HomeScreen() {
     filteredCredentialsMeta,
   } = useCredentialsFilter();
 
-  // The header never hides while the search is actively in use — either
-  // the field is focused (mid-typing) or there's a query already applied
-  // (browsing its filtered results). Focus alone wouldn't cover the
-  // second case once the keyboard is dismissed; content alone wouldn't
-  // keep it open while the field is focused but still empty.
+  // The header is forced open only while the field is actually focused
+  // (mid-typing), not just because a query is applied — once a result
+  // is already filtered, the list is meant to scroll/collapse normally
+  // like anywhere else. The list itself is frozen while focused so it
+  // can never scroll content (even a single, otherwise-first result)
+  // behind the pinned-open header.
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const isSearchActive = isSearchFocused || searchQuery.length > 0;
+  const isSearchActive = isSearchFocused;
 
   const handleSearchFocus = useCallback(() => {
     setIsSearchFocused(true);
@@ -311,6 +312,8 @@ export function HomeScreen() {
         ref={listRef}
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
+        keyboardShouldPersistTaps="handled"
+        scrollEnabled={!isSearchFocused}
         fadingEdgeLength={{
           start: 8,
           end: 32,

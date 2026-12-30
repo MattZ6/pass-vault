@@ -25,6 +25,7 @@ import {
   type TextInput,
   View,
 } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/hooks/use-theme";
@@ -214,75 +215,77 @@ export function HomeScreen() {
 
       <ToolbarActions />
 
-      {/*
-        No native collapsing search bar on Android (react-native-screens
-        falls back to a Material icon-that-expands pattern here, which
-        didn't read well in this app). A fixed-height header — search +
-        chips — sits above the list and animates with the scroll instead.
-      */}
-      {hasCredentials && (
-        <Animated.View
-          style={[
-            styles.fixedHeader,
-            { transform: [{ translateY: resolvedHeaderTranslateY }] },
-          ]}
-        >
-          <View style={styles.searchInputWrapper}>
-            <SearchInput
-              ref={searchInputRef}
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              onFocus={handleSearchFocus}
-              onBlur={handleSearchBlur}
-              placeholder={tSearch("placeholder")}
-              clearAccessibilityLabel={tSearch("clear.label")}
+      <KeyboardAvoidingView style={styles.container} behavior="height">
+        {/*
+          No native collapsing search bar on Android (react-native-screens
+          falls back to a Material icon-that-expands pattern here, which
+          didn't read well in this app). A fixed-height header — search +
+          chips — sits above the list and animates with the scroll instead.
+        */}
+        {hasCredentials && (
+          <Animated.View
+            style={[
+              styles.fixedHeader,
+              { transform: [{ translateY: resolvedHeaderTranslateY }] },
+            ]}
+          >
+            <View style={styles.searchInputWrapper}>
+              <SearchInput
+                ref={searchInputRef}
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                onFocus={handleSearchFocus}
+                onBlur={handleSearchBlur}
+                placeholder={tSearch("placeholder")}
+                clearAccessibilityLabel={tSearch("clear.label")}
+              />
+            </View>
+
+            <CategoryChips
+              options={filterOptions}
+              selectedId={selectedFilterId}
+              onSelect={setSelectedFilterId}
+              onAddPress={handleAddCategoryPress}
+              addAccessibilityLabel={tFilters("add.label")}
             />
-          </View>
+          </Animated.View>
+        )}
 
-          <CategoryChips
-            options={filterOptions}
-            selectedId={selectedFilterId}
-            onSelect={setSelectedFilterId}
-            onAddPress={handleAddCategoryPress}
-            addAccessibilityLabel={tFilters("add.label")}
-          />
-        </Animated.View>
-      )}
-
-      <CredentialsAnimatedList
-        ref={listRef}
-        contentInsetAdjustmentBehavior="automatic"
-        automaticallyAdjustsScrollIndicatorInsets
-        keyboardShouldPersistTaps="handled"
-        fadingEdgeLength={{
-          start: 8,
-          end: 32,
-        }}
-        style={styles.container}
-        onLayout={handleListLayout}
-        contentContainerStyle={
-          hasCredentials
-            ? [
-                styles.scrollContainerWithHeader,
-                listViewportHeight > 0 && {
-                  minHeight: listViewportHeight + collapseDistance,
-                },
-              ]
-            : styles.scrollContainer
-        }
-        data={filteredCredentialsMeta}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        ItemSeparatorComponent={ItemSeparator}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
-        onScrollEndDrag={handleScrollEndDrag}
-        onMomentumScrollEnd={handleMomentumScrollEnd}
-        ListEmptyComponent={
-          hasCredentials ? <NoResultsState /> : <EmptyState />
-        }
-        recycleItems
-      />
+        <CredentialsAnimatedList
+          ref={listRef}
+          contentInsetAdjustmentBehavior="automatic"
+          automaticallyAdjustsScrollIndicatorInsets
+          keyboardShouldPersistTaps="handled"
+          fadingEdgeLength={{
+            start: 8,
+            end: 32,
+          }}
+          style={styles.container}
+          onLayout={handleListLayout}
+          contentContainerStyle={
+            hasCredentials
+              ? [
+                  styles.scrollContainerWithHeader,
+                  listViewportHeight > 0 && {
+                    minHeight: listViewportHeight + collapseDistance,
+                  },
+                ]
+              : styles.scrollContainer
+          }
+          data={filteredCredentialsMeta}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id}
+          ItemSeparatorComponent={ItemSeparator}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
+          onScrollEndDrag={handleScrollEndDrag}
+          onMomentumScrollEnd={handleMomentumScrollEnd}
+          ListEmptyComponent={
+            hasCredentials ? <NoResultsState /> : <EmptyState />
+          }
+          recycleItems
+        />
+      </KeyboardAvoidingView>
     </>
   );
 }

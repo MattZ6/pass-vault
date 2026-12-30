@@ -1,9 +1,10 @@
-import {
-  LegendList,
-  type LegendListRenderItemProps,
+import { AnimatedLegendList } from "@legendapp/list/animated";
+import type {
+  LegendListProps,
+  LegendListRenderItemProps,
 } from "@legendapp/list/react-native";
 import { Stack } from "expo-router";
-import { useCallback, useEffect, useRef } from "react";
+import { type ComponentType, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Animated, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,6 +25,13 @@ import type { MockedCredentialMeta } from "./hooks/use-credentials-filter";
 import { useCredentialsFilter } from "./hooks/use-credentials-filter";
 
 import { getStyles } from "./styles";
+
+// `AnimatedLegendList` is `Animated.createAnimatedComponent(LegendList)`,
+// which loses `LegendList`'s own generic typing over its function-component
+// type — cast it back to the real props shape for this list's item type.
+const CredentialsAnimatedList = AnimatedLegendList as unknown as ComponentType<
+  LegendListProps<MockedCredentialMeta>
+>;
 
 export function HomeScreen() {
   const { t } = useTranslation("home", { keyPrefix: "meta" });
@@ -48,6 +56,7 @@ export function HomeScreen() {
     searchRowHeight,
     headerGap,
     fixedHeaderHeight,
+    collapseDistance,
   });
 
   const {
@@ -64,12 +73,14 @@ export function HomeScreen() {
   // offset, no React state involved — the header's translateY is derived
   // straight from it on every frame, so there's nothing to re-render and
   // nothing to toggle yet (the "let go and it sticks/snaps back" behavior
-  // is a separate follow-up, not built here).
+  // is a separate follow-up, not built here). Native driver so the
+  // transform updates on the UI thread in lockstep with the scroll
+  // itself — the JS-driven version visibly lagged a few pixels behind.
   const scrollY = useRef(new Animated.Value(0)).current;
 
   const handleScroll = useRef(
     Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
-      useNativeDriver: false,
+      useNativeDriver: true,
     }),
   ).current;
 
@@ -154,7 +165,7 @@ export function HomeScreen() {
         </Animated.View>
       )}
 
-      <LegendList
+      <CredentialsAnimatedList
         contentInsetAdjustmentBehavior="automatic"
         automaticallyAdjustsScrollIndicatorInsets
         fadingEdgeLength={{

@@ -6,12 +6,14 @@ export type HomeHeaderMetrics = {
   searchRowHeight: number;
   headerGap: number;
   fixedHeaderHeight: number;
+  collapseDistance: number;
 };
 
 const NO_HEADER_METRICS: HomeHeaderMetrics = {
   searchRowHeight: 0,
   headerGap: 0,
   fixedHeaderHeight: 0,
+  collapseDistance: 0,
 };
 
 export function getStyles(
@@ -36,9 +38,14 @@ export function getStyles(
     // Android only: the fixed header (search + chips) is positioned
     // absolutely on top of the list, so the list needs its own height
     // reserved as top padding instead of relying on normal flex flow.
+    // The extra `collapseDistance` on the bottom guarantees at least that
+    // much scrollable range always exists, even with few/short credential
+    // lists — otherwise there's nothing to scroll past and the header can
+    // never (smoothly) collapse.
     scrollContainerWithHeader: {
       paddingTop: header.fixedHeaderHeight,
-      paddingBottom: theme.spacing[4] + safeInsets.bottom,
+      paddingBottom:
+        theme.spacing[4] + safeInsets.bottom + header.collapseDistance,
     },
     fixedHeader: {
       position: "absolute",

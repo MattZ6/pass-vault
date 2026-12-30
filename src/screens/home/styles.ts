@@ -14,11 +14,6 @@ const NO_HEADER_METRICS: HomeHeaderMetrics = {
   fixedHeaderHeight: 0,
 };
 
-// Height of the fading-edge strip below the Android fixed header. Kept out
-// of the collapse-distance math on purpose — it hangs below the header's
-// own box (negative `bottom`) rather than adding to its layout height.
-export const FADE_HEIGHT = 20;
-
 export function getStyles(
   theme: Theme,
   safeInsets: EdgeInsets,
@@ -68,23 +63,6 @@ export function getStyles(
       left: 0,
       right: 0,
       zIndex: 1,
-      backgroundColor: theme.colors.surface.base,
-    },
-    // A soft fade from the header's own background to transparent, sitting
-    // just below it so the list's first row doesn't cut in sharply —
-    // approximates Android's native fading-edge look but in the header's
-    // background color instead of a generic drop shadow. Never intercepts
-    // touches meant for the list underneath.
-    fadeContainer: {
-      position: "absolute",
-      bottom: -FADE_HEIGHT,
-      left: 0,
-      right: 0,
-      height: FADE_HEIGHT,
-      pointerEvents: "none",
-    },
-    fadeLayer: {
-      flex: 1,
       backgroundColor: theme.colors.surface.base,
     },
   });

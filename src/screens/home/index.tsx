@@ -39,16 +39,6 @@ const CredentialsAnimatedList = AnimatedLegendList as unknown as ComponentType<
   LegendListProps<MockedCredentialMeta>
 >;
 
-// No gradient library in this project, so the fading-edge strip below the
-// header is approximated with a handful of stacked, equally thin layers of
-// the same background color, quadratically easing from solid to fully
-// transparent — close enough to a smooth gradient at this size.
-const FADE_LAYER_COUNT = 6;
-const FADE_LAYER_OPACITIES = Array.from(
-  { length: FADE_LAYER_COUNT },
-  (_, index) => (1 - index / (FADE_LAYER_COUNT - 1)) ** 2,
-);
-
 export function HomeScreen() {
   const { t } = useTranslation("home", { keyPrefix: "meta" });
   const { t: tSearch } = useTranslation("home", { keyPrefix: "search" });
@@ -188,13 +178,6 @@ export function HomeScreen() {
             onAddPress={handleAddCategoryPress}
             addAccessibilityLabel={tFilters("add.label")}
           />
-
-          <View style={styles.fadeContainer}>
-            {FADE_LAYER_OPACITIES.map((opacity, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: static, never reorders
-              <View key={index} style={[styles.fadeLayer, { opacity }]} />
-            ))}
-          </View>
         </Animated.View>
       )}
 

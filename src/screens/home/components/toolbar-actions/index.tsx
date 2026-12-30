@@ -61,7 +61,7 @@ export function ToolbarActions() {
           onPress={handleNavigateToSettings}
           tintColor={theme.colors.content.muted}
         />
-        <Stack.Toolbar.Spacer width={theme.spacing["2"]} />
+        <Stack.Toolbar.Spacer width={theme.spacing["4"]} />
       </Stack.Toolbar>
 
       <Stack.Toolbar

@@ -1,20 +1,18 @@
-import { Text } from "@/components/ui/text";
+import { Stack } from "expo-router";
 
-import { useStyles } from "@/hooks/use-styles";
-
-import { getStyles } from "./styles";
+import { useTheme } from "@/hooks/use-theme";
 
 import type { SheetHeaderTitleProps } from "./types";
 
 export function SheetHeaderTitle(props: SheetHeaderTitleProps) {
-  const { styles } = useStyles(getStyles);
+  const { theme } = useTheme();
 
   return (
-    <Text
-      weight="medium"
-      typography="subtitle"
-      numberOfLines={1}
-      style={styles.title}
+    <Stack.Screen.Title
+      style={{
+        fontFamily: theme.fontFamily.semiBold,
+        color: theme.colors.content.base,
+      }}
       {...props}
     />
   );
